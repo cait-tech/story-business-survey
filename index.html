@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Author Identity Discovery Survey — The Story Business</title>
+  <link rel="icon" type="image/png" href="assets/tsb-seal-avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF5EC;
+      --paper: #FFFFFF;
+      --parchment: #F3EBE0;
+      --oxblood: #5C2434;
+      --oxblood-dark: #451926;
+      --walnut: #2A2022;
+      --gold: #D4A14E;
+      --gold-soft: rgba(212, 161, 78, 0.16);
+      --rose: #B9837E;
+      --rose-soft: rgba(185, 131, 126, 0.15);
+      --taupe: #6F5D61;
+      --line: #D9CEC0;
+      --serif: "Libre Baskerville", Baskerville, Georgia, "Times New Roman", serif;
+      --sans: "Plus Jakarta Sans", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 161, 78, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 92%, rgba(92, 36, 52, 0.06), transparent 38%);
+      color: var(--walnut);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Oxblood Brand Bar */
+    .top-bar {
+      height: 6px;
+      background: linear-gradient(90deg, var(--oxblood) 0%, var(--oxblood) 72%, var(--gold) 100%);
+      width: 100%;
+    }
+
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Header */
+    .site-header {
+      text-align: center;
+      padding: 12px 0 22px;
+    }
+    .brand-logo {
+      max-width: 300px;
+      width: 78%;
+      height: auto;
+      display: inline-block;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      background: var(--rose-soft);
+      border: 1px solid rgba(185, 131, 126, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Personalized welcome banner */
+    .client-banner {
+      display: none;
+      margin: 0 auto 18px;
+      padding: 12px 18px;
+      background: var(--oxblood);
+      color: var(--cream);
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      font-size: 14px;
+      text-align: center;
+    }
+    .client-banner.visible { display: block; }
+    .client-banner strong { color: var(--gold); }
+
+    /* Progress & Stepper */
+    .progress-wrap {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(42, 32, 34, 0.04);
+    }
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--taupe);
+    }
+    .progress-meta strong { color: var(--oxblood); font-weight: 700; }
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--taupe);
+    }
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--parchment);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--oxblood), var(--gold));
+      width: 11%;
+      transition: width 260ms ease;
+    }
+    .stepper {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .step-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--taupe);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+    .step-pill:hover {
+      border-color: var(--oxblood);
+      color: var(--oxblood);
+    }
+    .step-pill[aria-current="step"] {
+      background: var(--oxblood);
+      border-color: var(--oxblood);
+      color: var(--cream);
+    }
+    .step-pill.visited:not([aria-current="step"]) {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--walnut);
+    }
+
+    /* Main Editorial Card */
+    .survey-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--oxblood);
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(42, 32, 34, 0.06);
+    }
+    @media (min-width: 640px) {
+      .survey-card { padding: 36px 40px; }
+    }
+
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1.step-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--oxblood);
+      margin: 0 0 8px;
+      font-weight: 400;
+    }
+    .step-lead {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--taupe);
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .callout {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 14px 0 20px;
+      font-size: 13.5px;
+    }
+    .callout ul { margin: 8px 0 0; padding-left: 18px; }
+    .callout li { margin-bottom: 4px; }
+    .callout.oxblood-accent { border-left-color: var(--oxblood); }
+
+    /* Form Controls */
+    .q-block {
+      margin-bottom: 26px;
+    }
+    .q-label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--walnut);
+      margin-bottom: 4px;
+    }
+    .q-label .q-num {
+      color: var(--oxblood);
+      margin-right: 4px;
+    }
+    .q-hint {
+      font-size: 13px;
+      color: var(--taupe);
+      margin: 0 0 10px;
+      line-height: 1.48;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--walnut);
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    textarea.short { min-height: 62px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: var(--paper);
+      border-color: var(--oxblood);
+      box-shadow: 0 0 0 3px rgba(92, 36, 52, 0.12);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    /* Pill Checkbox & Radio Cards */
+    .option-stack {
+      display: grid;
+      gap: 8px;
+    }
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: all 140ms ease;
+    }
+    .option-card:hover { border-color: var(--oxblood); }
+    .option-card input {
+      accent-color: var(--oxblood);
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .option-card:has(input:checked) {
+      border-color: var(--oxblood);
+      background: rgba(92, 36, 52, 0.05);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      font-size: 13px;
+      color: var(--walnut);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .chip:hover { border-color: var(--oxblood); }
+    .chip input { accent-color: var(--oxblood); width: 14px; height: 14px; margin: 0; }
+    .chip:has(input:checked) {
+      background: var(--oxblood);
+      border-color: var(--oxblood);
+      color: var(--cream);
+    }
+    .chip.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Scale Pills (1–5) */
+    .scale-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scale-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--cream);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .scale-pill input { accent-color: var(--oxblood); margin: 0; }
+    .scale-pill:has(input:checked) {
+      background: var(--oxblood);
+      border-color: var(--oxblood);
+      color: var(--cream);
+    }
+
+    /* Interactive Voice / Comfort Sliders */
+    .slider-card {
+      padding: 12px 14px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .slider-poles {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .slider-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--oxblood);
+      background: var(--gold-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    input[type="range"].brand-slider {
+      width: 100%;
+      accent-color: var(--oxblood);
+      cursor: pointer;
+      height: 6px;
+    }
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--taupe);
+      margin-top: 2px;
+      padding: 0 2px;
+    }
+
+    /* Responsive Data Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+    table.form-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 580px;
+    }
+    table.form-table th {
+      background: var(--oxblood);
+      color: var(--cream);
+      text-align: left;
+      font-weight: 600;
+      padding: 9px 10px;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    table.form-table td {
+      padding: 8px 9px;
+      border-top: 1px solid var(--line);
+      vertical-align: middle;
+      background: var(--paper);
+    }
+    table.form-table tbody tr:nth-child(even) td { background: var(--cream); }
+    table.form-table input[type="text"],
+    table.form-table input[type="url"],
+    table.form-table input[type="number"],
+    table.form-table select {
+      padding: 6px 8px;
+      font-size: 12.5px;
+      background: var(--paper);
+    }
+    table.form-table td.center,
+    table.form-table th.center { text-align: center; }
+
+    .mini-radios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .mini-radios label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .mini-radios input { accent-color: var(--oxblood); margin: 0; }
+
+    /* Dynamic Row Cards (Comp Authors & Catalogue) */
+    .dyn-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .dyn-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--oxblood);
+    }
+    .btn-ghost-sm {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--taupe);
+      font-family: var(--sans);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-ghost-sm:hover { border-color: var(--oxblood); color: var(--oxblood); }
+
+    /* Collapsible Inspiration Details */
+    details.inspire {
+      margin: 8px 0 12px;
+      background: var(--parchment);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    details.inspire summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--oxblood);
+      list-style: none;
+    }
+    details.inspire summary::before {
+      content: "+ ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+    details.inspire[open] summary::before { content: "− "; }
+    details.inspire .inspire-body { margin-top: 8px; color: var(--walnut); }
+
+    .counter-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--oxblood);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .counter-badge.warn { background: var(--rose-soft); border-color: var(--oxblood); }
+
+    /* Navigation Footer */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .btn {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 140ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--oxblood);
+      color: var(--cream);
+      border-color: var(--oxblood);
+    }
+    .btn-primary:hover { background: var(--oxblood-dark); }
+    .btn-secondary {
+      background: var(--paper);
+      color: var(--oxblood);
+      border-color: var(--oxblood);
+    }
+    .btn-secondary:hover { background: var(--cream); }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--walnut);
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { filter: brightness(0.95); }
+    .btn-link {
+      background: transparent;
+      color: var(--taupe);
+      font-size: 12.5px;
+      padding: 6px 8px;
+      text-decoration: underline;
+    }
+    .btn-link:hover { color: var(--oxblood); }
+
+    /* Snapshot Grid (Step 8) */
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+    @media (min-width: 640px) {
+      .snapshot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .snap-box {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--oxblood);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .snap-box label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      margin-bottom: 5px;
+    }
+    .snap-box textarea {
+      min-height: 60px;
+      background: var(--paper);
+      font-size: 13px;
+    }
+
+    .export-panel {
+      background: var(--oxblood);
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 18px;
+      border: 1px solid var(--gold);
+    }
+    .export-panel h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      margin: 0 0 6px;
+      color: var(--cream);
+    }
+    .export-panel p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #E8D6C7;
+    }
+    .export-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .export-actions { grid-template-columns: 1fr 1fr; }
+    }
+    .export-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(212, 161, 78, 0.35);
+      font-size: 12.5px;
+      color: #E8D6C7;
+    }
+    .toast {
+      display: none;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(212, 161, 78, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toast.show { display: block; }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--taupe);
+    }
+    .site-footer img {
+      width: 44px;
+      height: 44px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .site-footer .tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--oxblood);
+      margin-bottom: 4px;
+    }
+
+    /* Branded Print Summary (hidden on screen, shown on window.print()) */
+    #print-summary { display: none; }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm 14mm;
+        @top-left { content: ""; }
+        @top-center { content: ""; }
+        @top-right { content: ""; }
+        @bottom-left {
+          content: "The Story Business  ·  Author Identity Discovery  ·  thestorybusiness.au";
+          font-size: 7.5pt;
+          color: #6F5D61;
+        }
+        @bottom-right {
+          content: "Page " counter(page) " of " counter(pages);
+          font-size: 7.5pt;
+          color: #6F5D61;
+        }
+      }
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        font-size: 9.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .top-bar, .app-shell { display: none !important; }
+      #print-summary {
+        display: block !important;
+        color: #2A2022;
+        font-family: var(--sans);
+      }
+      .ps-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #D4A14E;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      .ps-header img { height: 40px; width: auto; }
+      .ps-header-meta { text-align: right; font-size: 8.5pt; color: #6F5D61; }
+      .ps-header-meta strong { display: block; color: #5C2434; font-family: var(--serif); font-size: 13pt; font-weight: 400; }
+      .ps-sec { margin-bottom: 14px; }
+      .ps-sec h2 {
+        font-family: var(--serif);
+        font-size: 12pt;
+        color: #5C2434;
+        border-bottom: 1px solid #D4A14E;
+        padding-bottom: 3px;
+        margin: 14px 0 8px;
+        break-after: avoid;
+      }
+      .ps-row { margin-bottom: 6px; font-size: 9pt; break-inside: avoid; }
+      .ps-row strong { color: #5C2434; }
+      .ps-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin: 6px 0 10px; }
+      .ps-table th { background: #5C2434; color: #FAF5EC; padding: 5px 6px; text-align: left; }
+      .ps-table td { border: 1px solid #D9CEC0; padding: 5px 6px; vertical-align: top; }
+      .ps-table tr:nth-child(even) td { background: #FAF5EC; }
+      .ps-snap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+      .ps-snap-card { border: 1px solid #D9CEC0; border-top: 2.5px solid #5C2434; background: #FAF5EC; padding: 7px 9px; break-inside: avoid; font-size: 8.5pt; }
+      .ps-snap-card strong { display: block; font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.08em; color: #5C2434; margin-bottom: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <img src="assets/tsb-primary-lockup-light.png" alt="The Story Business" class="brand-logo" />
+      <div><span class="eyebrow">Client Intake Diagnostic &middot; 7 Modules</span></div>
+    </header>
+
+    <div id="client-banner" class="client-banner"></div>
+
+    <!-- Progress & Clickable Stepper -->
+    <nav class="progress-wrap" aria-label="Survey progress">
+      <div class="progress-meta">
+        <span><strong id="step-label">Step 1 of 9</strong> &mdash; <span id="step-name">Welcome &amp; Details</span></span>
+        <span class="save-status"><span class="save-dot"></span><span id="save-text">Auto-saving in your browser</span></span>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="stepper" class="stepper" role="tablist"></div>
+    </nav>
+
+    <main class="survey-card">
+      <form id="survey-form" novalidate>
+
+        <!-- ============ STEP 0: WELCOME & CLIENT DETAILS ============ -->
+        <section class="step-panel active" data-step="0" data-name="Welcome & Details">
+          <div class="section-kicker">Author Identity Discovery Survey</div>
+          <h1 class="step-title">Clarity before tactics.</h1>
+          <p class="step-lead">Build an author brand readers recognise, trust, and buy from &mdash; in 20 to 30 honest minutes.</p>
+
+          <p>Most authors don&rsquo;t fail because they can&rsquo;t write. They fail because they pour time, money, and energy into marketing before locking down who they are on the page and in the market. You don&rsquo;t need a 40-page brand deck. You need candid answers to the right questions.</p>
+
+          <div class="callout">
+            <strong>Before you begin:</strong>
+            <ul>
+              <li><strong>Time required:</strong> 20&ndash;30 minutes. Pour a coffee, close the stats dashboard, and answer candidly. Messy truth beats polished fiction every time.</li>
+              <li><strong>Helpful tabs to keep open:</strong> Your Amazon Author page, Goodreads profile, website, newsletter dashboard (if live), and list of published or drafted titles.</li>
+              <li><strong>Debut or pre-launch?</strong> Skip anything that doesn&rsquo;t exist yet or type <em>&ldquo;N/A &mdash; pre-launch&rdquo;</em>. Your progress auto-saves on this device so you can pause and come back anytime.</li>
+              <li><strong>Currency note:</strong> Label dollar amounts clearly as <strong>AUD</strong>, <strong>NZD</strong>, or <strong>USD</strong> so our maths stays clean.</li>
+              <li><strong>Privacy:</strong> Nothing is sent to a third-party server &mdash; your answers stay strictly in your browser until you download, print, or email them to The Story Business.</li>
+            </ul>
+          </div>
+
+          <div class="q-block">
+            <div class="grid-2">
+              <div>
+                <label class="q-label" for="legalName">Full legal name</label>
+                <input id="legalName" name="legalName" type="text" placeholder="e.g., Jordan Taylor" />
+              </div>
+              <div>
+                <label class="q-label" for="authorName">Author name / pen name(s) you publish under</label>
+                <input id="authorName" name="authorName" type="text" placeholder="e.g., J. M. Taylor" />
+              </div>
+              <div>
+                <label class="q-label" for="clientEmail">Your email address</label>
+                <input id="clientEmail" name="clientEmail" type="email" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label class="q-label" for="locationTz">Location &amp; time zone</label>
+                <input id="locationTz" name="locationTz" type="text" placeholder="e.g., Brisbane, AEST / Auckland, NZDT" />
+              </div>
+              <div>
+                <label class="q-label" for="completedDate">Date completed</label>
+                <input id="completedDate" name="completedDate" type="date" />
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label">Primary publishing path <span style="font-weight:400;color:var(--taupe)">(select all that apply)</span></span>
+            <div class="chip-group" data-name="pubPath">
+              <label class="chip"><input type="checkbox" name="pubPath" value="Indie / self-published" /> Indie / self-published</label>
+              <label class="chip"><input type="checkbox" name="pubPath" value="Hybrid" /> Hybrid</label>
+              <label class="chip"><input type="checkbox" name="pubPath" value="Traditional" /> Traditional</label>
+              <label class="chip"><input type="checkbox" name="pubPath" value="Pre-published / drafting" /> Pre-published / drafting</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label">Primary category <span style="font-weight:400;color:var(--taupe)">(select all that apply)</span></span>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="category" value="Fiction" /> Fiction</label>
+              <label class="chip"><input type="checkbox" name="category" value="Non-fiction" /> Non-fiction</label>
+              <label class="chip"><input type="checkbox" name="category" value="Memoir" /> Memoir</label>
+              <label class="chip"><input type="checkbox" name="category" value="Children's / YA" /> Children&rsquo;s / YA</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ STEP 1: ORIGIN STORY & UNFAIR ADVANTAGE ============ -->
+        <section class="step-panel" data-step="1" data-name="1 · Origin Story">
+          <div class="section-kicker">Section 1 of 7</div>
+          <h1 class="step-title">Origin Story &amp; Unfair Advantage</h1>
+          <p class="step-lead">What makes you the only person who can write your books &mdash; and what credentials help versus distract.</p>
+
+          <div class="q-block">
+            <label class="q-label" for="s1_origin"><span class="q-num">1.1</span> What is the honest origin story behind your writing?</label>
+            <p class="q-hint">3&ndash;5 sentences: the moment, frustration, curiosity, or turning point that pulled you to write the kinds of books you write.</p>
+            <details class="inspire">
+              <summary>See examples (political thriller &amp; memoir / non-fiction)</summary>
+              <div class="inspire-body">
+                <p><strong>Political thriller:</strong> After years watching decisions get made behind closed doors in Canberra, I kept reading thrillers written from the press gallery that missed how power actually bends people. I wanted to put readers inside the room.</p>
+                <p style="margin-bottom:0"><strong>Memoir / non-fiction:</strong> After rebuilding my career twice following burnout in emergency medicine, I couldn&rsquo;t find a practical book that spoke to clinicians without corporate fluff &mdash; so I wrote the field guide I wished I&rsquo;d had.</p>
+              </div>
+            </details>
+            <textarea id="s1_origin" name="s1_origin" placeholder="Write the honest version here..."></textarea>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">1.2</span> Why <em>you</em>? List up to 5 lived experiences, careers, qualifications, cultural roots, or obsessions that give your writing credibility or flavour.</span>
+            <div class="table-scroll">
+              <table class="form-table">
+                <thead>
+                  <tr>
+                    <th style="width:36px">#</th>
+                    <th>Experience / credential / obsession</th>
+                    <th>How does it show up on the page?</th>
+                    <th style="width:210px">Adds spice or distracts?</th>
+                  </tr>
+                </thead>
+                <tbody id="s1-creds-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">1.3</span> Is there a credential, past role, or public life chapter you&rsquo;ve been <em>underselling</em> &mdash; or <em>over-relying on</em>?</span>
+            <div class="option-stack">
+              <label class="option-card"><input type="radio" name="s1_credBalance" value="Hiding or downplaying a real-world edge readers would care about" /> I&rsquo;ve been hiding or downplaying a real-world edge that readers would actually care about.</label>
+              <label class="option-card"><input type="radio" name="s1_credBalance" value="Leading too heavily with credentials instead of story/transformation" /> I&rsquo;ve been leading too heavily with credentials when readers really want the story/transformation.</label>
+              <label class="option-card"><input type="radio" name="s1_credBalance" value="No obvious industry credentials — edge is craft, empathy, or lived insight" /> I don&rsquo;t have obvious &lsquo;industry credentials&rsquo; &mdash; my edge is craft, empathy, imagination, or lived insight.</label>
+              <label class="option-card"><input type="radio" name="s1_credBalance" value="Not sure yet — unpack on the debrief call" /> Not sure yet &mdash; let&rsquo;s unpack this on the call.</label>
+            </div>
+            <textarea name="s1_credNote" class="short" style="margin-top:10px" placeholder="Briefly explain..."></textarea>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">1.4</span> Three core values or non-negotiables that govern what you write (and refuse to write)</span>
+            <p class="q-hint">Think: no preachiness, no graphic violence, grounded in real research, respectful of regional communities, no fluff, always a hopeful ending, no AI-generated prose.</p>
+            <div class="grid-3">
+              <input type="text" name="s1_val1" placeholder="1. First non-negotiable" />
+              <input type="text" name="s1_val2" placeholder="2. Second non-negotiable" />
+              <input type="text" name="s1_val3" placeholder="3. Third non-negotiable" />
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">1.5</span> &ldquo;A reader who sees my name and one-line bio immediately understands why I am uniquely qualified to deliver this book.&rdquo;</span>
+            <div class="scale-row" style="margin-top:8px">
+              <label class="scale-pill"><input type="radio" name="s1_clarity" value="1" /> 1 &mdash; Not at all</label>
+              <label class="scale-pill"><input type="radio" name="s1_clarity" value="2" /> 2</label>
+              <label class="scale-pill"><input type="radio" name="s1_clarity" value="3" /> 3</label>
+              <label class="scale-pill"><input type="radio" name="s1_clarity" value="4" /> 4</label>
+              <label class="scale-pill"><input type="radio" name="s1_clarity" value="5" /> 5 &mdash; Crystal clear</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ STEP 2: CORE EXPERIENCE & PROMISE ============ -->
+        <section class="step-panel" data-step="2" data-name="2 · Brand Promise">
+          <div class="section-kicker">Section 2 of 7</div>
+          <h1 class="step-title">Core Experience &amp; Emotional Promise</h1>
+          <p class="step-lead">Readers don&rsquo;t buy books. They buy feelings, escapes, answers, and transformations.</p>
+
+          <details class="inspire">
+            <summary>Need inspiration? Genre vs. real experience being sold</summary>
+            <div class="inspire-body">
+              <div class="table-scroll">
+                <table class="form-table" style="min-width:460px">
+                  <thead><tr><th>Genre</th><th>Surface description</th><th>Real experience being sold</th></tr></thead>
+                  <tbody>
+                    <tr><td>Political thriller</td><td>Backroom deals &amp; conspiracies</td><td>Being inside the room &mdash; civic tension, moral compromise, no easy villains</td></tr>
+                    <tr><td>Rural / regional crime</td><td>A body in a small town</td><td>Atmosphere, buried community secrets, sharp human truth</td></tr>
+                    <tr><td>Romance / romantasy</td><td>Slow burn &amp; high stakes</td><td>The thrill of being chosen, seen, and emotionally safe by the final page</td></tr>
+                    <tr><td>Cosy mystery</td><td>Small-town murder &amp; tea</td><td>Calm, clever puzzle-solving, and the comfort of order restored</td></tr>
+                    <tr><td>Fantasy</td><td>Magic systems &amp; quests</td><td>Immersive escape, earned victory, belonging somewhere bigger</td></tr>
+                    <tr><td>Literary fiction</td><td>Family grief &amp; memory</td><td>The quiet relief of being deeply understood</td></tr>
+                    <tr><td>Non-fiction</td><td>Frameworks &amp; research</td><td>Relief from overwhelm &mdash; clarity, agency, and a next step that works</td></tr>
+                    <tr><td>Memoir</td><td>Surviving a hard season</td><td>Permission to tell the truth &mdash; solidarity, honesty, perspective</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <div class="q-block" style="margin-top:16px">
+            <span class="q-label"><span class="q-num">2.1</span> Complete the Before &rarr; During &rarr; After shift for your readers</span>
+            <p class="q-hint">Be specific &mdash; feelings and states of mind, not plot summary.</p>
+            <div class="grid-3">
+              <div>
+                <label class="q-hint" for="s2_before"><strong>BEFORE</strong> picking up my book&hellip;</label>
+                <textarea id="s2_before" name="s2_before" placeholder="e.g., bored, cynical, stuck, restless, unheard..."></textarea>
+              </div>
+              <div>
+                <label class="q-hint" for="s2_during"><strong>DURING</strong> my book, they feel&hellip;</label>
+                <textarea id="s2_during" name="s2_during" placeholder="e.g., breathless tension, wry recognition, 'aha' relief..."></textarea>
+              </div>
+              <div>
+                <label class="q-hint" for="s2_after"><strong>AFTER</strong> finishing, they feel&hellip;</label>
+                <textarea id="s2_after" name="s2_after" placeholder="e.g., unsettled in a good way, comforted, equipped to act..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label" for="s2_themes"><span class="q-num">2.2</span> What are the 3&ndash;5 recurring themes, questions, or obsessions across your work?</label>
+            <p class="q-hint">e.g., power, loyalty, belonging, reinvention, justice, ambition, grief, class, freedom.</p>
+            <textarea id="s2_themes" name="s2_themes" class="short" placeholder="1. &#10;2. &#10;3."></textarea>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label" for="s2_promise"><span class="q-num">2.3</span> Draft your working Author Brand Promise</label>
+            <p class="q-hint">Finish this sentence in plain English: <em>&ldquo;When you pick up one of my books, I guarantee you will always get&hellip;&rdquo;</em></p>
+            <details class="inspire">
+              <summary>See worked brand-promise examples</summary>
+              <div class="inspire-body">
+                <ul>
+                  <li>&ldquo;Every political thriller I write drops you inside the room &mdash; sharp, grounded in how power really works, and with zero ideology shoved down your throat.&rdquo;</li>
+                  <li>&ldquo;Every romance I write delivers razor-sharp banter, a slow burn you&rsquo;ll feel in your chest, and a hard-earned happily-ever-after.&rdquo;</li>
+                  <li>&ldquo;Every non-fiction guide I write cuts through jargon and gives you a practical system you can run this week.&rdquo;</li>
+                  <li>&ldquo;Every fantasy novel I write pairs logical world-building with morally grey characters who earn every victory.&rdquo;</li>
+                </ul>
+              </div>
+            </details>
+            <textarea id="s2_promise" name="s2_promise" placeholder="When you pick up one of my books, I guarantee you will always get..."></textarea>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label" for="s2_unmistakable"><span class="q-num">2.4</span> What makes a book unmistakably <em>yours</em> even if someone stripped your name off the cover?</label>
+            <p class="q-hint">Dialogue rhythm, setting, dry humour, moral ambiguity, research depth, pacing, structural twist, blunt honesty.</p>
+            <textarea id="s2_unmistakable" name="s2_unmistakable" class="short" placeholder="What would give it away immediately?"></textarea>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">2.5</span> Catalogue consistency gut-check (if you have 2+ books or drafts)</span>
+            <div class="option-stack">
+              <label class="option-card"><input type="radio" name="s2_consistency" value="Every title delivers the same promise to the same core reader" /> Every title clearly delivers the same promise to the same core reader.</label>
+              <label class="option-card"><input type="radio" name="s2_consistency" value="Most fit, with 1–2 outliers or bridge titles" /> Most fit, with 1&ndash;2 outliers or bridge titles that feel slightly different.</label>
+              <label class="option-card"><input type="radio" name="s2_consistency" value="Feels like 2–3 different authors wrote my books" /> Honestly, my books feel like they were written by two or three different authors.</label>
+              <label class="option-card"><input type="radio" name="s2_consistency" value="N/A — working on first book" /> N/A &mdash; I&rsquo;m working on my first book.</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ STEP 3: IDEAL READER & COMPS ============ -->
+        <section class="step-panel" data-step="3" data-name="3 · Ideal Reader">
+          <div class="section-kicker">Section 3 of 7</div>
+          <h1 class="step-title">Ideal Reader &amp; Comp Neighbourhood</h1>
+          <p class="step-lead">&lsquo;Everyone who likes a good story&rsquo; is not a market. Specificity makes your marketing feel personal instead of broadcast.</p>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">3.1</span> Choose your <strong>PRIMARY</strong> reader archetype (pick 1) and up to 2 <strong>SECONDARY</strong> archetypes <span id="sec-arch-count" class="counter-badge">0 / 2 secondary</span></span>
+            <div class="table-scroll">
+              <table class="form-table" style="min-width:520px">
+                <thead>
+                  <tr>
+                    <th>Archetype</th>
+                    <th>What drives them to buy</th>
+                    <th class="center" style="width:90px">Primary (1)</th>
+                    <th class="center" style="width:110px">Secondary (&le;2)</th>
+                  </tr>
+                </thead>
+                <tbody id="s3-archetypes-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">3.2</span> Build a sharp portrait of ONE ideal reader</span>
+            <div class="grid-2">
+              <div>
+                <label class="q-hint" for="s3_age">Age range, life stage &amp; likely region</label>
+                <input id="s3_age" type="text" name="s3_age" placeholder="e.g., 45–68, AU/NZ metro &amp; regional" />
+              </div>
+              <div>
+                <label class="q-hint" for="s3_otherReads">What they read when not reading you</label>
+                <input id="s3_otherReads" type="text" name="s3_otherReads" placeholder="Authors, genres, magazines, newspapers" />
+              </div>
+              <div>
+                <label class="q-hint" for="s3_media">Podcasts, news, TV shows or newsletters they follow</label>
+                <input id="s3_media" type="text" name="s3_media" placeholder="e.g., ABC Radio National, thriller TV, Substack" />
+              </div>
+              <div>
+                <label class="q-hint" for="s3_format">When &amp; how they consume books</label>
+                <input id="s3_format" type="text" name="s3_format" placeholder="e.g., commute audiobook, weekend paperback, library" />
+              </div>
+              <div>
+                <label class="q-hint" for="s3_turnoff">What makes them put a book down in the first 10 pages</label>
+                <input id="s3_turnoff" type="text" name="s3_turnoff" placeholder="e.g., info-dumps, preachiness, slow start" />
+              </div>
+              <div>
+                <label class="q-hint" for="s3_shareTrigger">What makes them text a friend: &ldquo;Read this NOW&rdquo;</label>
+                <input id="s3_shareTrigger" type="text" name="s3_shareTrigger" placeholder="e.g., chilling realism, twist ending, sharp truth" />
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">3.3</span> Comparable authors or titles (3&ndash;5 active comps &mdash; include AU/NZ and global if possible)</span>
+            <p class="q-hint">Pick commercially healthy authors whose readers would genuinely enjoy your book next.</p>
+            <div id="comps-container"></div>
+            <button type="button" id="add-comp-btn" class="btn-ghost-sm">+ Add Another Comp</button>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label" for="s3_xMeetsY"><span class="q-num">3.4</span> Draft your working &lsquo;X meets Y&rsquo; positioning line</label>
+            <details class="inspire">
+              <summary>See &lsquo;X meets Y&rsquo; examples</summary>
+              <div class="inspire-body">
+                <ul>
+                  <li><strong>Political thriller:</strong> &ldquo;Jeffrey Archer&rsquo;s pace meets Chris Uhlmann&rsquo;s Canberra realism &mdash; written by someone who actually held the seat.&rdquo;</li>
+                  <li><strong>Rural crime:</strong> &ldquo;Jane Harper&rsquo;s claustrophobic outback tension meets Garry Disher&rsquo;s dry police procedural.&rdquo;</li>
+                  <li><strong>Romance:</strong> &ldquo;Tessa Bailey&rsquo;s heat meets Sally Thorne&rsquo;s sharp workplace banter, set in coastal Tasmania.&rdquo;</li>
+                  <li><strong>Non-fiction:</strong> &ldquo;<em>Atomic Habits</em>&rsquo; clarity meets <em>Barefoot Investor</em>&rsquo;s no-BS Australian tone.&rdquo;</li>
+                </ul>
+              </div>
+            </details>
+            <input id="s3_xMeetsY" type="text" name="s3_xMeetsY" placeholder="Author X meets Author Y — with your twist" />
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">3.5</span> Where does your ideal reader <em>actually</em> discover their next book? <span id="disc-count" class="counter-badge">0 / 5 selected</span></span>
+            <div class="chip-group" id="discovery-chips" style="margin-top:8px"></div>
+          </div>
+        </section>
+
+        <!-- ============ STEP 4: VOICE, TONE & PERSONA ============ -->
+        <section class="step-panel" data-step="4" data-name="4 · Voice & Persona">
+          <div class="section-kicker">Section 4 of 7</div>
+          <h1 class="step-title">Voice, Tone &amp; Public Persona</h1>
+          <p class="step-lead">Different formats, same human. Your blurb, bio, newsletter, and interviews should sound like they came from the same person.</p>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">4.1</span> Slide each voice spectrum to where your brand genuinely sits</span>
+            <div id="voice-sliders"></div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">4.2</span> Three words your brand ALWAYS sounds like &mdash; and three it must NEVER sound like</span>
+            <p class="q-hint">e.g., <em>IS:</em> incisive, grounded, unapologetic &nbsp;/&nbsp; <em>NOT:</em> partisan, preachy, sensationalist.</p>
+            <div class="grid-2">
+              <div class="dyn-card" style="margin-bottom:0">
+                <div class="dyn-card-head">My voice IS&hellip;</div>
+                <div style="display:grid;gap:8px">
+                  <input type="text" name="s4_is1" placeholder="1." />
+                  <input type="text" name="s4_is2" placeholder="2." />
+                  <input type="text" name="s4_is3" placeholder="3." />
+                </div>
+              </div>
+              <div class="dyn-card" style="margin-bottom:0">
+                <div class="dyn-card-head">My voice is NOT&hellip;</div>
+                <div style="display:grid;gap:8px">
+                  <input type="text" name="s4_not1" placeholder="1." />
+                  <input type="text" name="s4_not2" placeholder="2." />
+                  <input type="text" name="s4_not3" placeholder="3." />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">4.3</span> Which public persona feels most natural &mdash; and sustainable for the next 3 years?</span>
+            <div class="option-stack">
+              <label class="option-card"><input type="radio" name="s4_persona" value="The Front-and-Centre Authority" /> <span><strong>The Front-and-Centre Authority:</strong> My face, name, and opinions lead the brand (great for non-fiction, memoir, political/insider fiction, speaking).</span></label>
+              <label class="option-card"><input type="radio" name="s4_persona" value="The Approachable Host" /> <span><strong>The Approachable Host:</strong> Warm, behind-the-scenes storyteller who builds community without oversharing private life.</span></label>
+              <label class="option-card"><input type="radio" name="s4_persona" value="The World-First / Story-First Author" /> <span><strong>The World-First / Story-First Author:</strong> The books, characters, and tropes stay front and centre; I stay relatively low-key.</span></label>
+              <label class="option-card"><input type="radio" name="s4_persona" value="The Dual-Track Brand" /> <span><strong>The Dual-Track Brand:</strong> One crisp public/professional persona for industry/media, plus a warmer reader-facing voice in emails and back matter.</span></label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">4.4</span> Current voice consistency across your touchpoints</span>
+            <p class="q-hint">1 = fragmented / sounds like a stranger, 5 = unmistakable, N/A = doesn&rsquo;t exist yet.</p>
+            <div class="table-scroll">
+              <table class="form-table" style="min-width:520px">
+                <thead><tr><th>Touchpoint</th><th style="width:110px">Rating</th><th>One-line honesty check</th></tr></thead>
+                <tbody id="s4-touchpoints-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ STEP 5: NAME & BRAND ARCHITECTURE ============ -->
+        <section class="step-panel" data-step="5" data-name="5 · Name & Brand">
+          <div class="section-kicker">Section 5 of 7</div>
+          <h1 class="step-title">Name, Discoverability &amp; Brand Architecture</h1>
+          <p class="step-lead">Before spending a dollar driving traffic, make sure readers can actually find the right you &mdash; not someone else.</p>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">5.1</span> How attached are you to publishing under your current / legal name?</span>
+            <div class="option-stack">
+              <label class="option-card"><input type="radio" name="s5_nameAttach" value="100% locked in — real name carries equity, credentials, or backlist" /> <span><strong>100% locked in</strong> &mdash; my real name carries real-world equity, credentials, or an existing backlist.</span></label>
+              <label class="option-card"><input type="radio" name="s5_nameAttach" value="Open to a middle initial, descriptor, or lockup" /> <span><strong>Open to a middle initial, descriptor, or lockup</strong> (e.g., &lsquo;Name &mdash; Author of the X Series&rsquo;).</span></label>
+              <label class="option-card"><input type="radio" name="s5_nameAttach" value="Open to a pen name for clarity, privacy, or fresh lane" /> <span><strong>Open to a pen name</strong> for clarity, privacy, or a fresh genre lane.</span></label>
+              <label class="option-card"><input type="radio" name="s5_nameAttach" value="Already using a pen name (or multiple)" /> <span><strong>Already using a pen name</strong> (or multiple pen names).</span></label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">5.2</span> Live 5-minute search &amp; name-collision check</span>
+            <p class="q-hint">Open an <strong>incognito / private browser window</strong>, search your author name and flagship title, and mark who owns page 1.</p>
+            <div class="table-scroll">
+              <table class="form-table">
+                <thead><tr><th>Platform searched</th><th style="width:240px">Who owns top results?</th><th>Collision details / wrong links</th></tr></thead>
+                <tbody id="s5-collision-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">5.3</span> Which brand architecture fits best right now?</span>
+            <div class="option-stack">
+              <label class="option-card"><input type="radio" name="s5_arch" value="Single Author Brand" /> <span><strong>Single Author Brand:</strong> One name, one promise, everything lives under it.</span></label>
+              <label class="option-card"><input type="radio" name="s5_arch" value="Author Name + Descriptor Lockup" /> <span><strong>Author Name + Descriptor Lockup:</strong> Same name, anchored by a signature subtitle or credential.</span></label>
+              <label class="option-card"><input type="radio" name="s5_arch" value="Series-First Anchor" /> <span><strong>Series-First Anchor:</strong> Readers enter through the flagship series branding first, name supports it.</span></label>
+              <label class="option-card"><input type="radio" name="s5_arch" value="Umbrella Author + Separate Pen Name(s)" /> <span><strong>Umbrella Author + Separate Pen Name(s):</strong> Distinct genres kept cleanly apart.</span></label>
+              <label class="option-card"><input type="radio" name="s5_arch" value="Author Brand + Separate Publishing Imprint" /> <span><strong>Author Brand + Separate Publishing Imprint:</strong> Personal brand separated from a company/imprint.</span></label>
+              <label class="option-card"><input type="radio" name="s5_arch" value="Not sure — decide on debrief call" /> Not sure &mdash; help me decide on the debrief call.</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <details class="inspire" open>
+              <summary>5.4 &mdash; Publishing imprint / company &amp; AU/NZ admin snapshot (skip if solo/pre-setup)</summary>
+              <div class="inspire-body" style="margin-top:12px">
+                <div class="grid-2" style="margin-bottom:12px">
+                  <div>
+                    <label class="q-hint" for="s5_imprint">Imprint / company name &amp; legal structure</label>
+                    <input id="s5_imprint" type="text" name="s5_imprint" placeholder="e.g., Pty Ltd, sole trader, co-founders, NZ Ltd" />
+                  </div>
+                  <div>
+                    <label class="q-hint" for="s5_ip">IP / rights ownership</label>
+                    <input id="s5_ip" type="text" name="s5_ip" placeholder="e.g., 100% yours, shared, agented" />
+                  </div>
+                </div>
+                <label class="q-hint" for="s5_imprintBrand">Does the imprint have its own logo, website, handles, or quality promise?</label>
+                <input id="s5_imprintBrand" type="text" name="s5_imprintBrand" style="margin-bottom:12px" placeholder="Brief note..." />
+                <div class="q-hint"><strong>AU/NZ publishing admin sorted:</strong></div>
+                <div class="chip-group">
+                  <label class="chip"><input type="checkbox" name="s5_admin" value="ABN / IRD / NZBN" /> ABN / IRD / NZBN</label>
+                  <label class="chip"><input type="checkbox" name="s5_admin" value="GST registered" /> GST registered (if over threshold)</label>
+                  <label class="chip"><input type="checkbox" name="s5_admin" value="US W-8BEN / W-8BEN-E lodged" /> US W-8BEN / W-8BEN-E</label>
+                  <label class="chip"><input type="checkbox" name="s5_admin" value="Own ISBNs (Thorpe-Bowker / NLNZ)" /> Own ISBNs</label>
+                  <label class="chip"><input type="checkbox" name="s5_admin" value="Legal Deposit lodged" /> Legal Deposit</label>
+                  <label class="chip"><input type="checkbox" name="s5_admin" value="PLR / ELR registered" /> PLR / ELR</label>
+                  <label class="chip"><input type="checkbox" name="s5_admin" value="Multi-currency FX account" /> Multi-currency FX account</label>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">5.5</span> Current digital footprint &amp; link audit</span>
+            <p class="q-hint">Paste live URLs or write &lsquo;None&rsquo;.</p>
+            <div class="table-scroll">
+              <table class="form-table">
+                <thead><tr><th>Asset</th><th>Live URL / handle</th><th style="width:210px">Status</th></tr></thead>
+                <tbody id="s5-footprint-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ STEP 6: CATALOGUE & GOALS ============ -->
+        <section class="step-panel" data-step="6" data-name="6 · Catalogue & Goals">
+          <div class="section-kicker">Section 6 of 7</div>
+          <h1 class="step-title">Catalogue Alignment &amp; Commercial Goals</h1>
+          <p class="step-lead">A single book is a gamble. A catalogue is a business. Let&rsquo;s map where the real leverage sits.</p>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">6.1</span> Full catalogue &amp; pipeline inventory</span>
+            <p class="q-hint">List published books oldest to newest, then any completed manuscripts or WIPs. Add as many rows as you need.</p>
+            <div id="books-container"></div>
+            <button type="button" id="add-book-btn" class="btn-ghost-sm">+ Add Another Title</button>
+            <div style="margin-top:10px">
+              <label class="q-hint" for="s6_sheetUrl">Or paste a catalogue spreadsheet link (optional)</label>
+              <input id="s6_sheetUrl" type="url" name="s6_sheetUrl" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">6.2</span> Flagship &amp; release-cadence check</span>
+            <div class="grid-2" style="margin-bottom:10px">
+              <div>
+                <label class="q-hint" for="s6_flagship">#1 Flagship book or series (front door for new readers)</label>
+                <input id="s6_flagship" type="text" name="s6_flagship" placeholder="Title or series name" />
+              </div>
+              <div>
+                <label class="q-hint" for="s6_nextRel">Next confirmed release title &amp; target date</label>
+                <input id="s6_nextRel" type="text" name="s6_nextRel" placeholder="e.g., Book 2 — Oct 2027" />
+              </div>
+            </div>
+            <div class="q-hint">Risk of a 12+ month gap between releases in your flagship series?</div>
+            <div class="scale-row" style="margin-bottom:10px">
+              <label class="scale-pill"><input type="radio" name="s6_gapRisk" value="No" /> No</label>
+              <label class="scale-pill"><input type="radio" name="s6_gapRisk" value="Yes" /> Yes</label>
+              <label class="scale-pill"><input type="radio" name="s6_gapRisk" value="Unsure" /> Unsure</label>
+            </div>
+            <label class="q-hint" for="s6_bundles">Planned box sets, omnibuses, or 2nd-edition repackages?</label>
+            <input id="s6_bundles" type="text" name="s6_bundles" placeholder="Note any existing or planned bundles..." />
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">6.3</span> Email list, lead magnet &amp; reader-funnel health</span>
+            <div class="grid-2">
+              <div>
+                <label class="q-hint" for="s6_esp">Email platform</label>
+                <input id="s6_esp" type="text" name="s6_esp" placeholder="e.g., Kit, MailerLite, Substack, None" />
+              </div>
+              <div>
+                <label class="q-hint" for="s6_listStats">Total subscribers &amp; approx. open rate (%)</label>
+                <input id="s6_listStats" type="text" name="s6_listStats" placeholder="e.g., 420 subs, ~38%" />
+              </div>
+              <div>
+                <label class="q-hint" for="s6_magnet">Current lead magnet / reader incentive</label>
+                <input id="s6_magnet" type="text" name="s6_magnet" placeholder="e.g., free prequel, Book 1, None" />
+              </div>
+              <div>
+                <label class="q-hint" for="s6_magnetTarget"><strong>Critical:</strong> Which book/series does it feed into?</label>
+                <input id="s6_magnetTarget" type="text" name="s6_magnetTarget" placeholder="Flagship series or older/different book?" />
+              </div>
+              <div>
+                <label class="q-hint" for="s6_welcome">Automated welcome sequence live?</label>
+                <select id="s6_welcome" name="s6_welcome">
+                  <option value="">Select...</option>
+                  <option value="5+ emails">5+ emails</option>
+                  <option value="1–4 emails">1&ndash;4 emails</option>
+                  <option value="Just delivery email">Just delivery email</option>
+                  <option value="None">None</option>
+                </select>
+              </div>
+              <div>
+                <label class="q-hint" for="s6_emailFreq">How often do you email your list?</label>
+                <input id="s6_emailFreq" type="text" name="s6_emailFreq" placeholder="e.g., monthly, fortnightly, sporadic" />
+              </div>
+              <div>
+                <label class="q-hint" for="s6_backmatter">Back-matter funnel inside books</label>
+                <select id="s6_backmatter" name="s6_backmatter">
+                  <option value="">Select...</option>
+                  <option value="Complete">Complete (next book, signup, review ask)</option>
+                  <option value="Partial">Partial</option>
+                  <option value="Missing / outdated">Missing / outdated</option>
+                </select>
+              </div>
+              <div>
+                <label class="q-hint" for="s6_aiTag">KDP AI Content Disclosure tagged where required?</label>
+                <select id="s6_aiTag" name="s6_aiTag">
+                  <option value="">Select...</option>
+                  <option value="Yes">Yes</option>
+                  <option value="Not sure">Not sure</option>
+                  <option value="Not yet published">Not yet published</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">6.4</span> Current revenue split &amp; format coverage <span id="rev-total" class="counter-badge">Total: 0%</span></span>
+            <p class="q-hint">Rough estimates are totally fine (aim for ~100% if you already have sales).</p>
+            <div class="table-scroll">
+              <table class="form-table" style="min-width:520px">
+                <thead><tr><th>Revenue stream / format</th><th class="center" style="width:76px">Live?</th><th style="width:92px">% income</th><th>Notes (KU/Wide, RRP, narrator)</th></tr></thead>
+                <tbody id="s6-revenue-body"></tbody>
+              </table>
+            </div>
+            <div class="callout oxblood-accent" style="margin-top:12px">
+              <strong>2026 audiobook note (AU/NZ authors):</strong> ACX remains restricted for AU/NZ residents; most indies use <strong>Findaway Voices / Spotify for Authors</strong> or <strong>Authors Republic</strong>.
+              <div class="scale-row" style="margin-top:8px">
+                <label class="scale-pill"><input type="radio" name="s6_audioStance" value="Human narrator only" /> Human narrator only</label>
+                <label class="scale-pill"><input type="radio" name="s6_audioStance" value="Open to digital/AI for backlist testing" /> Open to digital/AI for backlist</label>
+                <label class="scale-pill"><input type="radio" name="s6_audioStance" value="Already in audio" /> Already in audio</label>
+                <label class="scale-pill"><input type="radio" name="s6_audioStance" value="Not thinking about audio yet" /> Not yet</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">6.5</span> Which author career archetype matches the life you actually want?</span>
+            <div class="option-stack">
+              <label class="option-card"><input type="radio" name="s6_career" value="Full-time author" /> <span><strong>Full-time author</strong> &mdash; writing and catalogue royalties become your primary income.</span></label>
+              <label class="option-card"><input type="radio" name="s6_career" value="Supplementary income" /> <span><strong>Supplementary income</strong> &mdash; reliable side income, flexible pace, targeted growth.</span></label>
+              <label class="option-card"><input type="radio" name="s6_career" value="Passion with profit" /> <span><strong>Passion with profit</strong> &mdash; creative joy first, run smartly enough to pay for itself.</span></label>
+              <label class="option-card"><input type="radio" name="s6_career" value="Authority / Portfolio / IP-Legacy author" /> <span><strong>Authority / Portfolio / IP-Legacy author</strong> &mdash; books anchor speaking, commentary, consulting, festivals, imprint equity, or screen rights.</span></label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">6.6</span> Put concrete numbers on your goals <span style="font-weight:400;color:var(--taupe)">(label AUD, NZD, or USD)</span></span>
+            <div class="table-scroll">
+              <table class="form-table" style="min-width:520px">
+                <thead><tr><th>Metric</th><th>12-month target</th><th>3-year target</th></tr></thead>
+                <tbody id="s6-goals-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label" for="s6_bottleneck"><span class="q-num">6.7</span> In one honest sentence, what do you think is your #1 bottleneck right now?</label>
+            <input id="s6_bottleneck" type="text" name="s6_bottleneck" placeholder="Say it plainly..." />
+          </div>
+        </section>
+
+        <!-- ============ STEP 7: VISIBILITY & ENERGY ============ -->
+        <section class="step-panel" data-step="7" data-name="7 · Energy & Limits">
+          <div class="section-kicker">Section 7 of 7</div>
+          <h1 class="step-title">Visibility Boundaries &amp; Marketing Energy</h1>
+          <p class="step-lead">The best marketing plan is the one you will actually execute on a tired Tuesday night.</p>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">7.1</span> Sort each marketing channel by energy</span>
+            <div class="table-scroll">
+              <table class="form-table" style="min-width:520px">
+                <thead><tr><th>Channel / tool</th><th style="width:235px">Energy rating</th><th class="center" style="width:88px">Using now?</th></tr></thead>
+                <tbody id="s7-energy-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">7.2</span> Rate your comfort level right now (1 = hard pass, 5 = put me in front of a mic tomorrow)</span>
+            <div id="comfort-sliders"></div>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label" for="s7_boundaries"><span class="q-num">7.3</span> Hard boundaries &amp; non-negotiables</label>
+            <p class="q-hint">Privacy, family, day-job rules, legal/political sensitivities, topics you won&rsquo;t discuss, platforms you refuse to touch.</p>
+            <textarea id="s7_boundaries" name="s7_boundaries" class="short" placeholder="List your firm lines..."></textarea>
+          </div>
+
+          <div class="q-block">
+            <span class="q-label"><span class="q-num">7.4</span> Realistic capacity &amp; budget</span>
+            <div class="grid-3" style="margin-bottom:12px">
+              <div>
+                <label class="q-hint" for="s7_hours">Weekly marketing/admin hours</label>
+                <select id="s7_hours" name="s7_hours">
+                  <option value="">Select...</option>
+                  <option value="1–2 hrs/week">1&ndash;2 hrs</option>
+                  <option value="3–5 hrs/week">3&ndash;5 hrs</option>
+                  <option value="6–10 hrs/week">6&ndash;10 hrs</option>
+                  <option value="10+ hrs/week">10+ hrs</option>
+                </select>
+              </div>
+              <div>
+                <label class="q-hint" for="s7_budget">Monthly marketing budget</label>
+                <select id="s7_budget" name="s7_budget">
+                  <option value="">Select...</option>
+                  <option value="Under $100">Under $100</option>
+                  <option value="$100–$300">$100&ndash;$300</option>
+                  <option value="$300–$750">$300&ndash;$750</option>
+                  <option value="$750–$1,500">$750&ndash;$1,500</option>
+                  <option value="$1,500+">$1,500+</option>
+                </select>
+              </div>
+              <div>
+                <label class="q-hint" for="s7_currency">Currency</label>
+                <select id="s7_currency" name="s7_currency">
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="NZD">NZD (NZ$)</option>
+                  <option value="USD">USD (US$)</option>
+                </select>
+              </div>
+            </div>
+            <div class="q-hint">Current support team:</div>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="s7_team" value="Solo" /> Solo</label>
+              <label class="chip"><input type="checkbox" name="s7_team" value="VA / assistant" /> VA / assistant</label>
+              <label class="chip"><input type="checkbox" name="s7_team" value="Co-founder / business partner" /> Co-founder / partner</label>
+              <label class="chip"><input type="checkbox" name="s7_team" value="Cover designer" /> Cover designer</label>
+              <label class="chip"><input type="checkbox" name="s7_team" value="Editor / proofreader" /> Editor / proofreader</label>
+              <label class="chip"><input type="checkbox" name="s7_team" value="Publicist / ad manager" /> Publicist / ad manager</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <div class="grid-2">
+              <div>
+                <label class="q-label" for="s7_win"><span class="q-num">7.5</span> Biggest marketing win so far</label>
+                <textarea id="s7_win" name="s7_win" class="short" placeholder="What genuinely sold books or landed real readers?"></textarea>
+              </div>
+              <div>
+                <label class="q-label" for="s7_flop">Biggest flop or regret</label>
+                <textarea id="s7_flop" name="s7_flop" class="short" placeholder="What cost you time, confidence, or cash?"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <label class="q-label" for="s7_hooks"><span class="q-num">7.6</span> Upcoming cultural, seasonal, or calendar hooks (next 12 months)</label>
+            <p class="q-hint">Elections, budgets, awareness weeks, anniversaries, festivals, book-tour travel dates, gift seasons.</p>
+            <textarea id="s7_hooks" name="s7_hooks" class="short" placeholder="Any dates worth building momentum around?"></textarea>
+          </div>
+        </section>
+
+        <!-- ============ STEP 8: REVIEW, SNAPSHOT & SUBMIT ============ -->
+        <section class="step-panel" data-step="8" data-name="Review & Send">
+          <div class="section-kicker">Final Step &middot; One-Page Snapshot</div>
+          <h1 class="step-title">Review Your Author Identity Snapshot</h1>
+          <p class="step-lead">We&rsquo;ve drafted this summary from your answers &mdash; polish any box directly, then download, print, or email it to Cait before your debrief call.</p>
+
+          <div class="snapshot-grid" id="snapshot-grid"></div>
+
+          <div class="export-panel">
+            <h2>Ready to send your answers?</h2>
+            <p>Choose how you&rsquo;d like to save and share your completed survey with <strong id="recipient-display" style="color:var(--gold)">hello@thestorybusiness.au</strong>. Your answers stay 100% private until you send them.</p>
+            <div class="export-actions">
+              <button type="button" id="btn-pdf" class="btn btn-gold">&#128424; Print / Save Branded PDF</button>
+              <button type="button" id="btn-md" class="btn btn-secondary" style="border-color:var(--cream);background:var(--cream);color:var(--oxblood)">&#11015; Download Full Summary (.md)</button>
+              <button type="button" id="btn-email" class="btn btn-primary" style="border-color:var(--gold);background:var(--oxblood-dark)">&#9993; Email Snapshot to Cait</button>
+              <button type="button" id="btn-copy" class="btn btn-secondary" style="border-color:rgba(250,245,236,0.45);background:transparent;color:var(--cream)">&#128203; Copy Full Summary</button>
+            </div>
+            <div id="export-toast" class="toast"></div>
+            <div class="export-note">
+              <strong>Best practice:</strong> Click <em>Print / Save Branded PDF</em> (or <em>Download .md</em>) first, then click <em>Email Snapshot to Cait</em> and attach the downloaded file so every table and detail arrives intact.
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Prev / Next Bar -->
+        <div class="nav-bar">
+          <div>
+            <button type="button" id="prev-btn" class="btn btn-secondary">&larr; Back</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button type="button" id="clear-btn" class="btn-link">Clear draft</button>
+            <button type="button" id="next-btn" class="btn btn-primary">Next Section &rarr;</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <img src="assets/tsb-seal-avatar.png" alt="The Story Business Seal" />
+      <div class="tagline">We turn authors into full-time authors.</div>
+      <div>thestorybusiness.au &middot; Answers auto-save privately in your browser</div>
+    </footer>
+  </div>
+
+  <!-- Branded Print View (populated right before window.print()) -->
+  <div id="print-summary"></div>
+
+  <script>
+    (function () {
+      // ============================================================
+      // CONFIGURATION — update default email or override via ?to=...
+      // ============================================================
+      const DEFAULT_RECIPIENT_EMAIL = "hello@thestorybusiness.au";
+      const STORAGE_KEY = "tsb-author-identity-survey-v1";
+
+      const params = new URLSearchParams(window.location.search);
+      const recipientEmail = (params.get("to") || DEFAULT_RECIPIENT_EMAIL).trim();
+      const clientParam = (params.get("client") || "").trim();
+      const stepParam = params.get("step");
+
+      // ============================================================
+      // DATA DEFINITIONS FOR DYNAMIC TABLES & SLIDERS
+      // ============================================================
+      const ARCHETYPES = [
+        ["The Mood Reader", "Buys by emotional vibe and atmosphere, not rigid genre lines."],
+        ["The Series Binger", "Wants proof of a deep backlist; loves box sets and clean reading orders."],
+        ["The Trope Hunter", "Searches specific tropes, dynamics, or plot hooks across authors."],
+        ["The Loyalist", "Buys on release day, joins your list, leaves reviews, refers friends."],
+        ["The Discovery Reader", "Finds books via algorithms, also-boughts, BookBub, or social feeds."],
+        ["The Insider / Current-Affairs Reader", "Drawn to realism, civic/crime authenticity, podcasts, print & libraries."],
+        ["The Problem Solver / Learner", "Buys non-fiction, memoir, or perspective-shifting work for clarity or skill."],
+      ];
+
+      const DISCOVERY_CHANNELS = [
+        "Amazon search / also-boughts / KU",
+        "BookBub Featured Deals",
+        "Goodreads lists / reviews",
+        "TikTok / BookTok",
+        "Instagram",
+        "Threads",
+        "Bluesky / X",
+        "Facebook reader groups",
+        "LinkedIn",
+        "Substack / newsletters",
+        "Podcasts / radio / TV",
+        "Op-Eds / newspapers / magazines",
+        "Indie bookshops / Dymocks / Booktopia",
+        "Libraries (Libby / BorrowBox)",
+        "Writers' festivals / book clubs / WOM",
+      ];
+
+      const VOICE_SPECTRUMS = [
+        ["s4_v1", "Cynical / world-weary", "Hopeful / earnest"],
+        ["s4_v2", "Insider / specialist", "Accessible / everyday"],
+        ["s4_v3", "Commercial / page-turner", "Literary / contemplative"],
+        ["s4_v4", "Warm / cosy / gentle", "Sharp / unflinching / dark"],
+        ["s4_v5", "Wry / dry humour", "Deadpan / serious"],
+        ["s4_v6", "Restrained / understated", "Bold / high-drama"],
+        ["s4_v7", "Peer-to-peer / conversational", "Authoritative / mentoring"],
+      ];
+
+      const TOUCHPOINTS = [
+        "Book blurbs",
+        "Author bio (retailers / press)",
+        "Website 'About' page",
+        "Email newsletter & subject lines",
+        "Social captions / LinkedIn / Substack",
+        "Media, podcast, or op-ed voice",
+        "Imprint voice (if separate)",
+      ];
+
+      const COLLISION_PLATFORMS = [
+        "Google (author name)",
+        "Google (flagship book title)",
+        "Amazon (AU + US)",
+        "Goodreads",
+        "BookBub / social handles",
+        "Trademark / business name",
+      ];
+
+      const FOOTPRINT_ASSETS = [
+        ["Author website / primary domain", ["Yes", "Outdated", "None"]],
+        ["Imprint website (if separate)", ["Yes", "Outdated", "None"]],
+        ["Link-in-bio tool (e.g., Linktree)", ["Yes", "None"]],
+        ["Amazon Author Central (AU / US / UK)", ["Claimed", "Partial", "None"]],
+        ["Goodreads Author Program", ["Claimed", "Unclaimed", "Misattributed"]],
+        ["BookBub Author Profile", ["Claimed", "Unclaimed"]],
+        ["Primary social handles", ["Active", "Dormant", "None"]],
+        ["Press / media kit", ["Ready", "Bits & pieces", "None"]],
+      ];
+
+      const REVENUE_STREAMS = [
+        "Amazon KDP eBook (a la carte)",
+        "Kindle Unlimited / KU page reads",
+        "Print — Amazon KDP / IngramSpark",
+        "Print — AU/NZ trade retail / bookshops",
+        "Box sets / digital bundles",
+        "Audiobooks",
+        "Direct sales (Payhip / Shopify / Woo)",
+        "Subscriptions / crowdfunding (Ream / Patreon / Kickstarter)",
+        "Speaking, workshops, keynotes, advisory",
+        "Media commentary, syndication, bulk sales",
+        "PLR / ELR, library, foreign or film/TV rights",
+      ];
+
+      const GOALS_METRICS = [
+        "Annual author / IP income (net + currency)",
+        "New books / editions / box sets published",
+        "Audiobooks live",
+        "Email list subscribers",
+        "Average review count per flagship book",
+        "Speaking, media, festival, or rights milestones",
+        "What 'success feels like' in one plain sentence",
+      ];
+
+      const ENERGY_CHANNELS = [
+        "Email newsletter (Kit, MailerLite)",
+        "Substack (essays / serials / notes)",
+        "Instagram",
+        "Threads",
+        "TikTok / BookTok",
+        "LinkedIn",
+        "Podcasts (guesting / hosting)",
+        "YouTube / BookTube",
+        "Media commentary / op-eds / radio / TV",
+        "Live events / bookshops / festivals / libraries",
+        "ARC & review platforms (NetGalley, BookSirens, BookFunnel)",
+        "Paid ads (Amazon Ads, Meta Ads, BookBub)",
+        "Direct sales / launches (Payhip, Shopify, Kickstarter)",
+        "Membership / reader community (Ream, Patreon)",
+      ];
+
+      const COMFORT_ITEMS = [
+        ["s7_c1", "Podcast guesting / audio interviews"],
+        ["s7_c2", "Short-form video (Reels / TikTok)"],
+        ["s7_c3", "Face-to-camera livestreams / Q&As"],
+        ["s7_c4", "Live speaking / festival panels / bookshops"],
+        ["s7_c5", "Topical media commentary / newsjacking"],
+        ["s7_c6", "Direct cold pitching (bookshops, media, podcasts)"],
+      ];
+
+      const SNAPSHOT_BOXES = [
+        ["snap_1", "1. Author Name & Architecture"],
+        ["snap_2", "2. Origin & Unfair Advantage"],
+        ["snap_3", "3. Experience Sold (Before → After)"],
+        ["snap_4", "4. Brand Promise"],
+        ["snap_5", "5. Ideal Reader & Archetype"],
+        ["snap_6", "6. Comp Neighbourhood"],
+        ["snap_7", "7. Voice & Persona"],
+        ["snap_8", "8. Flagship & Funnel"],
+        ["snap_9", "9. 12-Month North Star"],
+        ["snap_10", "10. Primary Channels & Boundary"],
+      ];
+
+      // ============================================================
+      // BUILD DYNAMIC DOM
+      // ============================================================
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      // Section 1.2 credentials table
+      document.getElementById("s1-creds-body").innerHTML = [1, 2, 3, 4, 5].map((i) => `
+        <tr>
+          <td><strong>${i}</strong></td>
+          <td><input type="text" name="s1_c${i}_exp" placeholder="Role, experience, or obsession" /></td>
+          <td><input type="text" name="s1_c${i}_page" placeholder="How it enriches the writing" /></td>
+          <td><div class="mini-radios">
+            <label><input type="radio" name="s1_c${i}_fit" value="Spice" /> Spice</label>
+            <label><input type="radio" name="s1_c${i}_fit" value="Neutral" /> Neutral</label>
+            <label><input type="radio" name="s1_c${i}_fit" value="Distracts" /> Distracts</label>
+          </div></td>
+        </tr>`).join("");
+
+      // Section 3.1 archetypes
+      document.getElementById("s3-archetypes-body").innerHTML = ARCHETYPES.map((a, i) => `
+        <tr>
+          <td><strong>${i + 1}. ${esc(a[0])}</strong></td>
+          <td>${esc(a[1])}</td>
+          <td class="center"><input type="radio" name="s3_archPrimary" value="${esc(a[0])}" aria-label="Primary: ${esc(a[0])}" /></td>
+          <td class="center"><input type="checkbox" class="sec-arch-cb" name="s3_archSecondary" value="${esc(a[0])}" aria-label="Secondary: ${esc(a[0])}" /></td>
+        </tr>`).join("");
+
+      // Section 3.5 discovery chips
+      document.getElementById("discovery-chips").innerHTML = DISCOVERY_CHANNELS.map((c) => `
+        <label class="chip"><input type="checkbox" class="disc-cb" name="s3_discovery" value="${esc(c)}" /> ${esc(c)}</label>`).join("");
+
+      // Section 4.1 voice sliders
+      document.getElementById("voice-sliders").innerHTML = VOICE_SPECTRUMS.map(([name, left, right]) => `
+        <div class="slider-card">
+          <div class="slider-poles">
+            <span>${esc(left)}</span>
+            <span class="slider-val" id="val-${name}">3 / 5</span>
+            <span style="text-align:right">${esc(right)}</span>
+          </div>
+          <input type="range" class="brand-slider" min="1" max="5" step="1" value="3" name="${name}" data-label-id="val-${name}" />
+          <div class="slider-ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        </div>`).join("");
+
+      // Section 4.4 touchpoints
+      document.getElementById("s4-touchpoints-body").innerHTML = TOUCHPOINTS.map((t, i) => `
+        <tr>
+          <td><strong>${esc(t)}</strong></td>
+          <td><select name="s4_tp${i}_r">
+            <option value="">Rating</option>
+            <option value="1">1 — Fragmented</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 — Unmistakable</option>
+            <option value="N/A">N/A</option>
+          </select></td>
+          <td><input type="text" name="s4_tp${i}_n" placeholder="Honesty check..." /></td>
+        </tr>`).join("");
+
+      // Section 5.2 collision table
+      document.getElementById("s5-collision-body").innerHTML = COLLISION_PLATFORMS.map((p, i) => {
+        const opts = i === 4 ? ["Me", "Taken", "Not claimed"] : i === 5 ? ["Clear", "Potential clash", "Not checked"] : i >= 2 ? ["Me", "Mixed", "Wrong books"] : ["Me", "Shared", "Someone else"];
+        return `<tr>
+          <td><strong>${esc(p)}</strong></td>
+          <td><div class="mini-radios">${opts.map((o) => `<label><input type="radio" name="s5_col${i}_s" value="${esc(o)}" /> ${esc(o)}</label>`).join("")}</div></td>
+          <td><input type="text" name="s5_col${i}_n" placeholder="Details or URLs" /></td>
+        </tr>`;
+      }).join("");
+
+      // Section 5.5 footprint table
+      document.getElementById("s5-footprint-body").innerHTML = FOOTPRINT_ASSETS.map(([label, opts], i) => `
+        <tr>
+          <td><strong>${esc(label)}</strong></td>
+          <td><input type="text" name="s5_fp${i}_u" placeholder="https://... or handle" /></td>
+          <td><div class="mini-radios">${opts.map((o) => `<label><input type="radio" name="s5_fp${i}_s" value="${esc(o)}" /> ${esc(o)}</label>`).join("")}</div></td>
+        </tr>`).join("");
+
+      // Section 6.4 revenue table
+      document.getElementById("s6-revenue-body").innerHTML = REVENUE_STREAMS.map((s, i) => `
+        <tr>
+          <td>${esc(s)}</td>
+          <td class="center"><input type="checkbox" name="s6_rev${i}_live" value="Yes" /></td>
+          <td><input type="number" class="rev-pct" min="0" max="100" step="1" name="s6_rev${i}_pct" placeholder="%" /></td>
+          <td><input type="text" name="s6_rev${i}_n" placeholder="Notes..." /></td>
+        </tr>`).join("");
+
+      // Section 6.6 goals table
+      document.getElementById("s6-goals-body").innerHTML = GOALS_METRICS.map((g, i) => `
+        <tr>
+          <td><strong>${esc(g)}</strong></td>
+          <td><input type="text" name="s6_g${i}_12m" placeholder="12-month target" /></td>
+          <td><input type="text" name="s6_g${i}_3y" placeholder="3-year target" /></td>
+        </tr>`).join("");
+
+      // Section 7.1 energy matrix
+      document.getElementById("s7-energy-body").innerHTML = ENERGY_CHANNELS.map((c, i) => `
+        <tr>
+          <td>${esc(c)}</td>
+          <td><div class="mini-radios">
+            <label><input type="radio" name="s7_e${i}_r" value="Fuels me" /> Fuels me</label>
+            <label><input type="radio" name="s7_e${i}_r" value="Neutral" /> Neutral</label>
+            <label><input type="radio" name="s7_e${i}_r" value="Drains me" /> Drains me</label>
+          </div></td>
+          <td class="center"><input type="checkbox" name="s7_e${i}_now" value="Yes" /></td>
+        </tr>`).join("");
+
+      // Section 7.2 comfort sliders
+      document.getElementById("comfort-sliders").innerHTML = COMFORT_ITEMS.map(([name, label]) => `
+        <div class="slider-card">
+          <div class="slider-poles">
+            <span>${esc(label)}</span>
+            <span class="slider-val" id="val-${name}">3 / 5</span>
+          </div>
+          <input type="range" class="brand-slider" min="1" max="5" step="1" value="3" name="${name}" data-label-id="val-${name}" />
+          <div class="slider-ticks"><span>1 Hard pass</span><span>2</span><span>3 Neutral</span><span>4</span><span>5 Put me on tomorrow</span></div>
+        </div>`).join("");
+
+      // Section 8 Snapshot editable grid
+      document.getElementById("snapshot-grid").innerHTML = SNAPSHOT_BOXES.map(([name, label]) => `
+        <div class="snap-box">
+          <label for="${name}">${esc(label)}</label>
+          <textarea id="${name}" name="${name}" placeholder="Auto-filled from your answers — edit to polish"></textarea>
+        </div>`).join("");
+
+      // Dynamic Comp Authors & Books
+      let compRows = 3;
+      let bookRows = 3;
+      const compsContainer = document.getElementById("comps-container");
+      const booksContainer = document.getElementById("books-container");
+
+      function addCompCard(idx, data) {
+        const d = data || {};
+        const el = document.createElement("div");
+        el.className = "dyn-card";
+        el.dataset.compIdx = idx;
+        el.innerHTML = `
+          <div class="dyn-card-head">
+            <span>Comp Author / Title #${idx + 1}</span>
+            ${idx >= 1 ? `<button type="button" class="btn-ghost-sm remove-comp">Remove</button>` : ""}
+          </div>
+          <div class="grid-2" style="margin-bottom:8px">
+            <input type="text" data-k="name" value="${esc(d.name)}" placeholder="Author / book title" />
+            <select data-k="region">
+              <option value="">Region...</option>
+              <option value="AU/NZ" ${d.region === "AU/NZ" ? "selected" : ""}>AU/NZ</option>
+              <option value="Global" ${d.region === "Global" ? "selected" : ""}>Global</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <input type="text" data-k="share" value="${esc(d.share)}" placeholder="What you share (tone, reader, stakes)" />
+            <input type="text" data-k="differ" value="${esc(d.differ)}" placeholder="Where you differ (your twist)" />
+          </div>`;
+        const rm = el.querySelector(".remove-comp");
+        if (rm) rm.addEventListener("click", () => { el.remove(); persistDraft(); });
+        compsContainer.appendChild(el);
+      }
+
+      function addBookCard(idx, data) {
+        const d = data || {};
+        const el = document.createElement("div");
+        el.className = "dyn-card";
+        el.dataset.bookIdx = idx;
+        el.innerHTML = `
+          <div class="dyn-card-head">
+            <span>Title #${idx + 1}</span>
+            ${idx >= 1 ? `<button type="button" class="btn-ghost-sm remove-book">Remove</button>` : ""}
+          </div>
+          <div class="grid-3" style="margin-bottom:8px">
+            <input type="text" data-k="title" value="${esc(d.title)}" placeholder="Book title" />
+            <input type="text" data-k="series" value="${esc(d.series)}" placeholder="Series & # (or Standalone)" />
+            <input type="text" data-k="pubDate" value="${esc(d.pubDate)}" placeholder="Pub date / Ed. (or WIP)" />
+          </div>
+          <div class="grid-3">
+            <input type="text" data-k="formats" value="${esc(d.formats)}" placeholder="Formats (eB / PB / HC / Audio)" />
+            <input type="text" data-k="price" value="${esc(d.price)}" placeholder="Price & ratings (e.g. A$25, 4.1★/30)" />
+            <select data-k="role">
+              <option value="">Role in business...</option>
+              ${["Flagship", "Magnet", "Bridge", "Crossover", "Outlier", "Repackage", "Archive", "WIP"].map((r) => `<option value="${r}" ${d.role === r ? "selected" : ""}>${r}</option>`).join("")}
+            </select>
+          </div>`;
+        const rm = el.querySelector(".remove-book");
+        if (rm) rm.addEventListener("click", () => { el.remove(); persistDraft(); });
+        booksContainer.appendChild(el);
+      }
+
+      // ============================================================
+      // STATE SAVE / RESTORE
+      // ============================================================
+      const form = document.getElementById("survey-form");
+      const saveText = document.getElementById("save-text");
+      let saveTimer = null;
+
+      function readFormData() {
+        const fields = {};
+        const checks = {};
+        form.querySelectorAll("input, select, textarea").forEach((el) => {
+          if (!el.name) return;
+          if (el.type === "checkbox") {
+            if (!checks[el.name]) checks[el.name] = [];
+            if (el.checked) checks[el.name].push(el.value);
+          } else if (el.type === "radio") {
+            if (el.checked) fields[el.name] = el.value;
+          } else {
+            fields[el.name] = el.value;
+          }
+        });
+        const comps = Array.from(compsContainer.querySelectorAll(".dyn-card")).map((card) => {
+          const obj = {};
+          card.querySelectorAll("[data-k]").forEach((inp) => obj[inp.dataset.k] = inp.value);
+          return obj;
+        });
+        const books = Array.from(booksContainer.querySelectorAll(".dyn-card")).map((card) => {
+          const obj = {};
+          card.querySelectorAll("[data-k]").forEach((inp) => obj[inp.dataset.k] = inp.value);
+          return obj;
+        });
+        return { fields, checks, comps, books, currentStep };
+      }
+
+      function applySavedData(saved) {
+        if (!saved) return;
+        const { fields = {}, checks = {}, comps = [], books = [] } = saved;
+        Object.entries(fields).forEach(([k, v]) => {
+          const radios = form.querySelectorAll(`input[type="radio"][name="${CSS.escape(k)}"]`);
+          if (radios.length) {
+            radios.forEach((r) => { r.checked = r.value === v; });
+          } else {
+            const el = form.querySelector(`[name="${CSS.escape(k)}"]`);
+            if (el) el.value = v;
+          }
+        });
+        Object.entries(checks).forEach(([k, arr]) => {
+          const set = new Set(arr);
+          form.querySelectorAll(`input[type="checkbox"][name="${CSS.escape(k)}"]`).forEach((cb) => {
+            cb.checked = set.has(cb.value);
+          });
+        });
+        compsContainer.innerHTML = "";
+        (comps.length ? comps : [{}, {}, {}]).forEach((c, i) => addCompCard(i, c));
+        compRows = compsContainer.querySelectorAll(".dyn-card").length;
+
+        booksContainer.innerHTML = "";
+        (books.length ? books : [{}, {}, {}]).forEach((b, i) => addBookCard(i, b));
+        bookRows = booksContainer.querySelectorAll(".dyn-card").length;
+      }
+
+      function persistDraft() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(readFormData()));
+          saveText.textContent = "Draft saved";
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => { saveText.textContent = "Auto-saving in your browser"; }, 1800);
+        } catch (err) {
+          saveText.textContent = "Browser storage unavailable";
+        }
+      }
+
+      // Restore or initialize
+      let restored = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) restored = JSON.parse(raw);
+      } catch (err) { restored = null; }
+
+      let currentStep = 0;
+      if (restored) {
+        applySavedData(restored);
+      } else {
+        for (let i = 0; i < 3; i++) addCompCard(i);
+        for (let i = 0; i < 3; i++) addBookCard(i);
+      }
+
+      // Defaults & URL query personalisation
+      const dateInput = document.getElementById("completedDate");
+      if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("recipient-display").textContent = recipientEmail;
+      if (clientParam) {
+        const banner = document.getElementById("client-banner");
+        banner.innerHTML = `Welcome, <strong>${esc(clientParam)}</strong> &mdash; this Author Identity Discovery Survey was prepared for your onboarding with <strong>The Story Business</strong>.`;
+        banner.classList.add("visible");
+        const authorInp = document.getElementById("authorName");
+        if (!authorInp.value) authorInp.value = clientParam;
+      }
+
+      // Live UI sync helpers
+      function syncCounters() {
+        // Sliders
+        document.querySelectorAll(".brand-slider").forEach((sl) => {
+          const lbl = document.getElementById(sl.dataset.labelId);
+          if (lbl) lbl.textContent = `${sl.value} / 5`;
+        });
+        // Secondary archetypes <= 2
+        const secCbs = Array.from(document.querySelectorAll(".sec-arch-cb"));
+        const secChecked = secCbs.filter((cb) => cb.checked).length;
+        const secBadge = document.getElementById("sec-arch-count");
+        secBadge.textContent = `${secChecked} / 2 secondary`;
+        secBadge.classList.toggle("warn", secChecked > 2);
+        secCbs.forEach((cb) => {
+          cb.disabled = secChecked >= 2 && !cb.checked;
+        });
+        // Discovery channels <= 5
+        const discCbs = Array.from(document.querySelectorAll(".disc-cb"));
+        const discChecked = discCbs.filter((cb) => cb.checked).length;
+        const discBadge = document.getElementById("disc-count");
+        discBadge.textContent = `${discChecked} / 5 selected`;
+        discBadge.classList.toggle("warn", discChecked > 5);
+        discCbs.forEach((cb) => {
+          const wrap = cb.closest(".chip");
+          const lock = discChecked >= 5 && !cb.checked;
+          cb.disabled = lock;
+          if (wrap) wrap.classList.toggle("disabled", lock);
+        });
+        // Revenue total %
+        const sum = Array.from(document.querySelectorAll(".rev-pct")).reduce((acc, el) => acc + (parseFloat(el.value) || 0), 0);
+        const revBadge = document.getElementById("rev-total");
+        revBadge.textContent = `Total: ${Math.round(sum)}%`;
+        revBadge.classList.toggle("warn", sum > 105);
+      }
+
+      document.getElementById("add-comp-btn").addEventListener("click", () => {
+        addCompCard(compRows++);
+        persistDraft();
+      });
+      document.getElementById("add-book-btn").addEventListener("click", () => {
+        addBookCard(bookRows++);
+        persistDraft();
+      });
+
+      form.addEventListener("input", () => { syncCounters(); persistDraft(); });
+      form.addEventListener("change", () => { syncCounters(); persistDraft(); });
+
+      // ============================================================
+      // MULTI-STEP NAVIGATION
+      // ============================================================
+      const panels = Array.from(document.querySelectorAll(".step-panel"));
+      const stepper = document.getElementById("stepper");
+      const visited = new Set([0]);
+
+      stepper.innerHTML = panels.map((p, i) => `
+        <button type="button" class="step-pill" role="tab" data-goto="${i}">${esc(p.dataset.name)}</button>`).join("");
+      const pills = Array.from(stepper.querySelectorAll(".step-pill"));
+
+      function populateSnapshotIfEmpty() {
+        const d = readFormData();
+        const f = d.fields;
+        const c = d.checks;
+        const defaults = {
+          snap_1: [f.authorName || f.legalName, f.s5_arch, f.s5_imprint].filter(Boolean).join(" · "),
+          snap_2: f.s1_origin ? f.s1_origin.slice(0, 180) : "",
+          snap_3: (f.s2_before || f.s2_after) ? `Before: ${f.s2_before || "—"} → After: ${f.s2_after || "—"}` : "",
+          snap_4: f.s2_promise || "",
+          snap_5: [f.s3_archPrimary, (c.s3_archSecondary || []).join(", "), f.s3_age].filter(Boolean).join(" · "),
+          snap_6: [f.s3_xMeetsY, d.comps.filter((x) => x.name).map((x) => x.name).join(", ")].filter(Boolean).join(" | "),
+          snap_7: `IS: ${[f.s4_is1, f.s4_is2, f.s4_is3].filter(Boolean).join(", ") || "—"} / NOT: ${[f.s4_not1, f.s4_not2, f.s4_not3].filter(Boolean).join(", ") || "—"}${f.s4_persona ? " · " + f.s4_persona : ""}`,
+          snap_8: [f.s6_flagship ? `Flagship: ${f.s6_flagship}` : "", f.s6_magnet ? `Magnet: ${f.s6_magnet}` : "", f.s6_listStats].filter(Boolean).join(" · "),
+          snap_9: [f.s6_career, f.s6_g0_12m ? `Income: ${f.s6_g0_12m}` : "", f.s6_g3_12m ? `List: ${f.s6_g3_12m}` : ""].filter(Boolean).join(" · "),
+          snap_10: [(c.s3_discovery || []).slice(0, 3).join(", "), f.s7_boundaries ? `Boundary: ${f.s7_boundaries.slice(0, 100)}` : ""].filter(Boolean).join(" | "),
+        };
+        if (defaults.snap_7 === "IS: — / NOT: —") defaults.snap_7 = "";
+        Object.entries(defaults).forEach(([k, val]) => {
+          const el = document.getElementById(k);
+          if (el && !el.value.trim() && val) el.value = val;
+        });
+      }
+
+      function goToStep(idx, scroll = true) {
+        currentStep = Math.max(0, Math.min(panels.length - 1, idx));
+        visited.add(currentStep);
+        if (currentStep === 8) populateSnapshotIfEmpty();
+
+        panels.forEach((p, i) => p.classList.toggle("active", i === currentStep));
+        pills.forEach((pill, i) => {
+          pill.setAttribute("aria-current", i === currentStep ? "step" : "false");
+          pill.classList.toggle("visited", visited.has(i));
+        });
+        document.getElementById("step-label").textContent = `Step ${currentStep + 1} of ${panels.length}`;
+        document.getElementById("step-name").textContent = panels[currentStep].dataset.name;
+        document.getElementById("progress-fill").style.width = `${Math.round(((currentStep + 1) / panels.length) * 100)}%`;
+
+        document.getElementById("prev-btn").style.visibility = currentStep === 0 ? "hidden" : "visible";
+        const nextBtn = document.getElementById("next-btn");
+        if (currentStep === panels.length - 1) {
+          nextBtn.style.display = "none";
+        } else {
+          nextBtn.style.display = "inline-flex";
+          nextBtn.innerHTML = currentStep === panels.length - 2 ? "Review &amp; Send &rarr;" : "Next Section &rarr;";
+        }
+
+        if (pills[currentStep] && pills[currentStep].scrollIntoView) {
+          pills[currentStep].scrollIntoView({ inline: "center", block: "nearest" });
+        }
+        if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+        persistDraft();
+      }
+
+      pills.forEach((pill) => pill.addEventListener("click", () => goToStep(parseInt(pill.dataset.goto, 10))));
+      document.getElementById("prev-btn").addEventListener("click", () => goToStep(currentStep - 1));
+      document.getElementById("next-btn").addEventListener("click", () => goToStep(currentStep + 1));
+
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        if (!confirm("Clear all saved answers and start fresh?")) return;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        form.reset();
+        compsContainer.innerHTML = "";
+        booksContainer.innerHTML = "";
+        for (let i = 0; i < 3; i++) addCompCard(i);
+        for (let i = 0; i < 3; i++) addBookCard(i);
+        compRows = 3; bookRows = 3;
+        dateInput.value = new Date().toISOString().slice(0, 10);
+        syncCounters();
+        goToStep(0);
+      });
+
+      // ============================================================
+      // MARKDOWN & PRINT SUMMARY BUILDERS
+      // ============================================================
+      function buildMarkdownSummary() {
+        const d = readFormData();
+        const f = d.fields;
+        const c = d.checks;
+        const val = (k) => (f[k] && String(f[k]).trim()) || "—";
+        const arr = (k) => (c[k] && c[k].length) ? c[k].join(", ") : "—";
+        const lines = [];
+        lines.push("# Author Identity Discovery — Completed Survey");
+        lines.push(`*Prepared for The Story Business (thestorybusiness.au) · Completed ${val("completedDate")}*`);
+        lines.push("");
+        lines.push("## Client Details");
+        lines.push(`- **Full legal name:** ${val("legalName")}`);
+        lines.push(`- **Author / pen name(s):** ${val("authorName")}`);
+        lines.push(`- **Email:** ${val("clientEmail")}`);
+        lines.push(`- **Location & time zone:** ${val("locationTz")}`);
+        lines.push(`- **Publishing path:** ${arr("pubPath")}`);
+        lines.push(`- **Primary category:** ${arr("category")}`);
+        lines.push("");
+        lines.push("## One-Page Author Identity Snapshot");
+        SNAPSHOT_BOXES.forEach(([k, lbl]) => lines.push(`- **${lbl}:** ${val(k)}`));
+        lines.push("");
+        lines.push("## Section 1 · Origin Story & Unfair Advantage");
+        lines.push(`- **1.1 Origin story:** ${val("s1_origin")}`);
+        lines.push("- **1.2 Credentials / lived experiences:**");
+        [1, 2, 3, 4, 5].forEach((i) => {
+          if (f[`s1_c${i}_exp`] || f[`s1_c${i}_page`]) {
+            lines.push(`  ${i}. ${val(`s1_c${i}_exp`)} — ${val(`s1_c${i}_page`)} (${val(`s1_c${i}_fit`)})`);
+          }
+        });
+        lines.push(`- **1.3 Credential balance:** ${val("s1_credBalance")}${f.s1_credNote ? " — " + f.s1_credNote : ""}`);
+        lines.push(`- **1.4 Non-negotiables:** ${[f.s1_val1, f.s1_val2, f.s1_val3].filter(Boolean).join(" | ") || "—"}`);
+        lines.push(`- **1.5 Bio clarity rating:** ${val("s1_clarity")} / 5`);
+        lines.push("");
+        lines.push("## Section 2 · Core Experience & Emotional Promise");
+        lines.push(`- **2.1 Before:** ${val("s2_before")}`);
+        lines.push(`- **2.1 During:** ${val("s2_during")}`);
+        lines.push(`- **2.1 After:** ${val("s2_after")}`);
+        lines.push(`- **2.2 Themes:** ${val("s2_themes")}`);
+        lines.push(`- **2.3 Brand promise:** ${val("s2_promise")}`);
+        lines.push(`- **2.4 Unmistakably yours:** ${val("s2_unmistakable")}`);
+        lines.push(`- **2.5 Catalogue consistency:** ${val("s2_consistency")}`);
+        lines.push("");
+        lines.push("## Section 3 · Ideal Reader & Comp Neighbourhood");
+        lines.push(`- **3.1 Primary archetype:** ${val("s3_archPrimary")}`);
+        lines.push(`- **3.1 Secondary archetypes:** ${arr("s3_archSecondary")}`);
+        lines.push(`- **3.2 Reader portrait:** Age/region: ${val("s3_age")} | Other reads: ${val("s3_otherReads")} | Media: ${val("s3_media")} | Format: ${val("s3_format")} | Turn-off: ${val("s3_turnoff")} | Share trigger: ${val("s3_shareTrigger")}`);
+        lines.push("- **3.3 Comp authors:**");
+        d.comps.forEach((cm, i) => {
+          if (cm.name || cm.share || cm.differ) lines.push(`  ${i + 1}. ${cm.name || "—"} (${cm.region || "—"}) — Share: ${cm.share || "—"} | Differ: ${cm.differ || "—"}`);
+        });
+        lines.push(`- **3.4 'X meets Y' line:** ${val("s3_xMeetsY")}`);
+        lines.push(`- **3.5 Discovery channels:** ${arr("s3_discovery")}`);
+        lines.push("");
+        lines.push("## Section 4 · Voice, Tone & Public Persona");
+        VOICE_SPECTRUMS.forEach(([k, l, r]) => lines.push(`- **${l} ↔ ${r}:** ${val(k)} / 5`));
+        lines.push(`- **4.2 Voice IS:** ${[f.s4_is1, f.s4_is2, f.s4_is3].filter(Boolean).join(", ") || "—"}`);
+        lines.push(`- **4.2 Voice is NOT:** ${[f.s4_not1, f.s4_not2, f.s4_not3].filter(Boolean).join(", ") || "—"}`);
+        lines.push(`- **4.3 Public persona:** ${val("s4_persona")}`);
+        TOUCHPOINTS.forEach((t, i) => {
+          if (f[`s4_tp${i}_r`] || f[`s4_tp${i}_n`]) lines.push(`  - ${t}: ${val(`s4_tp${i}_r`)} — ${val(`s4_tp${i}_n`)}`);
+        });
+        lines.push("");
+        lines.push("## Section 5 · Name, Discoverability & Brand Architecture");
+        lines.push(`- **5.1 Name attachment:** ${val("s5_nameAttach")}`);
+        COLLISION_PLATFORMS.forEach((p, i) => {
+          if (f[`s5_col${i}_s`] || f[`s5_col${i}_n`]) lines.push(`  - ${p}: ${val(`s5_col${i}_s`)} — ${val(`s5_col${i}_n`)}`);
+        });
+        lines.push(`- **5.3 Brand architecture:** ${val("s5_arch")}`);
+        lines.push(`- **5.4 Imprint / legal / IP:** ${val("s5_imprint")} | IP: ${val("s5_ip")} | Brand note: ${val("s5_imprintBrand")}`);
+        lines.push(`- **5.4 AU/NZ admin sorted:** ${arr("s5_admin")}`);
+        FOOTPRINT_ASSETS.forEach(([lbl], i) => {
+          if (f[`s5_fp${i}_u`] || f[`s5_fp${i}_s`]) lines.push(`  - ${lbl}: ${val(`s5_fp${i}_u`)} (${val(`s5_fp${i}_s`)})`);
+        });
+        lines.push("");
+        lines.push("## Section 6 · Catalogue Alignment & Commercial Goals");
+        d.books.forEach((b, i) => {
+          if (b.title || b.series) lines.push(`  ${i + 1}. **${b.title || "Untitled"}** — ${b.series || "—"} | ${b.pubDate || "—"} | ${b.formats || "—"} | ${b.price || "—"} | Role: ${b.role || "—"}`);
+        });
+        if (f.s6_sheetUrl) lines.push(`- **Spreadsheet link:** ${f.s6_sheetUrl}`);
+        lines.push(`- **6.2 Flagship:** ${val("s6_flagship")} | Next release: ${val("s6_nextRel")} | 12+ mo gap risk: ${val("s6_gapRisk")} | Bundles: ${val("s6_bundles")}`);
+        lines.push(`- **6.3 Email / Funnel:** Platform: ${val("s6_esp")} | Stats: ${val("s6_listStats")} | Magnet: ${val("s6_magnet")} → Feeds: ${val("s6_magnetTarget")} | Welcome: ${val("s6_welcome")} | Freq: ${val("s6_emailFreq")} | Back matter: ${val("s6_backmatter")} | KDP AI tag: ${val("s6_aiTag")}`);
+        REVENUE_STREAMS.forEach((s, i) => {
+          if (f[`s6_rev${i}_pct`] || (c[`s6_rev${i}_live`] && c[`s6_rev${i}_live`].length) || f[`s6_rev${i}_n`]) {
+            lines.push(`  - ${s}: ${f[`s6_rev${i}_pct`] || "0"}% (${arr(`s6_rev${i}_live`) === "Yes" ? "Live" : "Not live"}) ${f[`s6_rev${i}_n`] || ""}`);
+          }
+        });
+        lines.push(`- **Audio stance:** ${val("s6_audioStance")}`);
+        lines.push(`- **6.5 Career archetype:** ${val("s6_career")}`);
+        GOALS_METRICS.forEach((g, i) => {
+          if (f[`s6_g${i}_12m`] || f[`s6_g${i}_3y`]) lines.push(`  - ${g}: 12m = ${val(`s6_g${i}_12m`)} | 3y = ${val(`s6_g${i}_3y`)}`);
+        });
+        lines.push(`- **6.7 #1 Bottleneck:** ${val("s6_bottleneck")}`);
+        lines.push("");
+        lines.push("## Section 7 · Visibility Boundaries & Marketing Energy");
+        ENERGY_CHANNELS.forEach((ch, i) => {
+          if (f[`s7_e${i}_r`] || (c[`s7_e${i}_now`] && c[`s7_e${i}_now`].length)) {
+            lines.push(`  - ${ch}: ${val(`s7_e${i}_r`)}${arr(`s7_e${i}_now`) === "Yes" ? " (Using now)" : ""}`);
+          }
+        });
+        COMFORT_ITEMS.forEach(([k, lbl]) => lines.push(`- **${lbl}:** ${val(k)} / 5`));
+        lines.push(`- **7.3 Hard boundaries:** ${val("s7_boundaries")}`);
+        lines.push(`- **7.4 Capacity:** ${val("s7_hours")} | Budget: ${val("s7_budget")} (${val("s7_currency")}) | Team: ${arr("s7_team")}`);
+        lines.push(`- **7.5 Biggest win:** ${val("s7_win")} | **Biggest flop:** ${val("s7_flop")}`);
+        lines.push(`- **7.6 Upcoming hooks:** ${val("s7_hooks")}`);
+        return lines.join("\n");
+      }
+
+      function buildPrintView() {
+        const d = readFormData();
+        const f = d.fields;
+        const c = d.checks;
+        const val = (k) => esc((f[k] && String(f[k]).trim()) || "—");
+        const arr = (k) => esc((c[k] && c[k].length) ? c[k].join(", ") : "—");
+        const displayName = f.authorName || f.legalName || "Author";
+        document.getElementById("print-summary").innerHTML = `
+          <div class="ps-header">
+            <img src="assets/tsb-wordmark-horizontal.png" alt="The Story Business" />
+            <div class="ps-header-meta">
+              <strong>Author Identity Discovery Summary</strong>
+              ${esc(displayName)} &middot; ${val("completedDate")}
+            </div>
+          </div>
+          <div class="ps-sec">
+            <h2>Client Details</h2>
+            <div class="ps-row"><strong>Legal Name:</strong> ${val("legalName")} &nbsp;&middot;&nbsp; <strong>Author / Pen Name:</strong> ${val("authorName")}</div>
+            <div class="ps-row"><strong>Email:</strong> ${val("clientEmail")} &nbsp;&middot;&nbsp; <strong>Location / TZ:</strong> ${val("locationTz")}</div>
+            <div class="ps-row"><strong>Publishing Path:</strong> ${arr("pubPath")} &nbsp;&middot;&nbsp; <strong>Category:</strong> ${arr("category")}</div>
+          </div>
+          <div class="ps-sec">
+            <h2>One-Page Author Identity Snapshot</h2>
+            <div class="ps-snap">
+              ${SNAPSHOT_BOXES.map(([k, lbl]) => `<div class="ps-snap-card"><strong>${esc(lbl)}</strong>${val(k)}</div>`).join("")}
+            </div>
+          </div>
+          <div class="ps-sec">
+            <h2>1 · Origin Story &amp; Unfair Advantage</h2>
+            <div class="ps-row"><strong>Origin Story:</strong> ${val("s1_origin")}</div>
+            <table class="ps-table"><thead><tr><th>#</th><th>Experience / Credential</th><th>Shows up on page</th><th>Fit</th></tr></thead><tbody>
+              ${[1,2,3,4,5].map((i) => (f[`s1_c${i}_exp`] || f[`s1_c${i}_page`]) ? `<tr><td>${i}</td><td>${val(`s1_c${i}_exp`)}</td><td>${val(`s1_c${i}_page`)}</td><td>${val(`s1_c${i}_fit`)}</td></tr>` : "").join("") || '<tr><td colspan="4">—</td></tr>'}
+            </tbody></table>
+            <div class="ps-row"><strong>Credential Balance:</strong> ${val("s1_credBalance")} ${f.s1_credNote ? `(${val("s1_credNote")})` : ""}</div>
+            <div class="ps-row"><strong>Non-Negotiables:</strong> ${esc([f.s1_val1, f.s1_val2, f.s1_val3].filter(Boolean).join(" · ") || "—")} &nbsp;&middot;&nbsp; <strong>Bio Clarity:</strong> ${val("s1_clarity")} / 5</div>
+          </div>
+          <div class="ps-sec">
+            <h2>2 · Core Experience &amp; Emotional Promise</h2>
+            <div class="ps-row"><strong>Before:</strong> ${val("s2_before")} &nbsp;&rarr;&nbsp; <strong>During:</strong> ${val("s2_during")} &nbsp;&rarr;&nbsp; <strong>After:</strong> ${val("s2_after")}</div>
+            <div class="ps-row"><strong>Recurring Themes:</strong> ${val("s2_themes")}</div>
+            <div class="ps-row"><strong>Brand Promise:</strong> ${val("s2_promise")}</div>
+            <div class="ps-row"><strong>Unmistakably Yours:</strong> ${val("s2_unmistakable")} &nbsp;&middot;&nbsp; <strong>Catalogue Consistency:</strong> ${val("s2_consistency")}</div>
+          </div>
+          <div class="ps-sec">
+            <h2>3 · Ideal Reader &amp; Comp Neighbourhood</h2>
+            <div class="ps-row"><strong>Primary Archetype:</strong> ${val("s3_archPrimary")} &nbsp;&middot;&nbsp; <strong>Secondary:</strong> ${arr("s3_archSecondary")}</div>
+            <div class="ps-row"><strong>Reader Portrait:</strong> ${val("s3_age")} | Reads: ${val("s3_otherReads")} | Media: ${val("s3_media")} | Format: ${val("s3_format")}</div>
+            <div class="ps-row"><strong>Turn-off:</strong> ${val("s3_turnoff")} &nbsp;&middot;&nbsp; <strong>Share Trigger:</strong> ${val("s3_shareTrigger")}</div>
+            <div class="ps-row"><strong>'X meets Y':</strong> ${val("s3_xMeetsY")} &nbsp;&middot;&nbsp; <strong>Discovery Channels:</strong> ${arr("s3_discovery")}</div>
+            <table class="ps-table"><thead><tr><th>Comp Author / Title</th><th>Region</th><th>Shared</th><th>Different</th></tr></thead><tbody>
+              ${d.comps.filter((x) => x.name || x.share).map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.region)}</td><td>${esc(x.share)}</td><td>${esc(x.differ)}</td></tr>`).join("") || '<tr><td colspan="4">—</td></tr>'}
+            </tbody></table>
+          </div>
+          <div class="ps-sec">
+            <h2>4 · Voice, Tone &amp; Public Persona</h2>
+            <div class="ps-row">${VOICE_SPECTRUMS.map(([k, l, r]) => `<strong>${esc(l.split(" / ")[0])}/${esc(r.split(" / ")[0])}:</strong> ${val(k)}/5`).join(" &nbsp;&middot;&nbsp; ")}</div>
+            <div class="ps-row"><strong>IS:</strong> ${esc([f.s4_is1, f.s4_is2, f.s4_is3].filter(Boolean).join(", ") || "—")} &nbsp;|&nbsp; <strong>NOT:</strong> ${esc([f.s4_not1, f.s4_not2, f.s4_not3].filter(Boolean).join(", ") || "—")} &nbsp;|&nbsp; <strong>Persona:</strong> ${val("s4_persona")}</div>
+          </div>
+          <div class="ps-sec">
+            <h2>5 · Name, Discoverability &amp; Brand Architecture</h2>
+            <div class="ps-row"><strong>Name Attachment:</strong> ${val("s5_nameAttach")} &nbsp;&middot;&nbsp; <strong>Architecture:</strong> ${val("s5_arch")}</div>
+            <div class="ps-row"><strong>Imprint / IP:</strong> ${val("s5_imprint")} | ${val("s5_ip")} &nbsp;&middot;&nbsp; <strong>AU/NZ Admin:</strong> ${arr("s5_admin")}</div>
+            <table class="ps-table"><thead><tr><th>Platform</th><th>Top Results</th><th>Collision / Notes</th></tr></thead><tbody>
+              ${COLLISION_PLATFORMS.map((p, i) => (f[`s5_col${i}_s`] || f[`s5_col${i}_n`]) ? `<tr><td>${esc(p)}</td><td>${val(`s5_col${i}_s`)}</td><td>${val(`s5_col${i}_n`)}</td></tr>` : "").join("") || '<tr><td colspan="3">—</td></tr>'}
+            </tbody></table>
+          </div>
+          <div class="ps-sec">
+            <h2>6 · Catalogue Alignment &amp; Commercial Goals</h2>
+            <table class="ps-table"><thead><tr><th>Title</th><th>Series</th><th>Pub / Ed.</th><th>Formats</th><th>Price / Ratings</th><th>Role</th></tr></thead><tbody>
+              ${d.books.filter((b) => b.title || b.series).map((b) => `<tr><td>${esc(b.title)}</td><td>${esc(b.series)}</td><td>${esc(b.pubDate)}</td><td>${esc(b.formats)}</td><td>${esc(b.price)}</td><td>${esc(b.role)}</td></tr>`).join("") || '<tr><td colspan="6">—</td></tr>'}
+            </tbody></table>
+            <div class="ps-row"><strong>Flagship:</strong> ${val("s6_flagship")} &nbsp;&middot;&nbsp; <strong>Next Release:</strong> ${val("s6_nextRel")} &nbsp;&middot;&nbsp; <strong>12m+ Gap Risk:</strong> ${val("s6_gapRisk")} &nbsp;&middot;&nbsp; <strong>Bundles:</strong> ${val("s6_bundles")}</div>
+            <div class="ps-row"><strong>Email:</strong> ${val("s6_esp")} (${val("s6_listStats")}) &nbsp;&middot;&nbsp; <strong>Magnet:</strong> ${val("s6_magnet")} &rarr; ${val("s6_magnetTarget")} &nbsp;&middot;&nbsp; <strong>Welcome:</strong> ${val("s6_welcome")}</div>
+            <div class="ps-row"><strong>Career Archetype:</strong> ${val("s6_career")} &nbsp;&middot;&nbsp; <strong>Audio Stance:</strong> ${val("s6_audioStance")} &nbsp;&middot;&nbsp; <strong>#1 Bottleneck:</strong> ${val("s6_bottleneck")}</div>
+          </div>
+          <div class="ps-sec">
+            <h2>7 · Visibility Boundaries &amp; Marketing Energy</h2>
+            <div class="ps-row"><strong>Capacity:</strong> ${val("s7_hours")} &nbsp;&middot;&nbsp; <strong>Budget:</strong> ${val("s7_budget")} (${val("s7_currency")}) &nbsp;&middot;&nbsp; <strong>Team:</strong> ${arr("s7_team")}</div>
+            <div class="ps-row"><strong>Hard Boundaries:</strong> ${val("s7_boundaries")}</div>
+            <div class="ps-row"><strong>Biggest Win:</strong> ${val("s7_win")} &nbsp;&middot;&nbsp; <strong>Biggest Flop:</strong> ${val("s7_flop")}</div>
+            <div class="ps-row"><strong>Upcoming Calendar Hooks:</strong> ${val("s7_hooks")}</div>
+          </div>
+        `;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("export-toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 4000);
+      }
+
+      document.getElementById("btn-pdf").addEventListener("click", () => {
+        populateSnapshotIfEmpty();
+        buildPrintView();
+        window.print();
+      });
+
+      document.getElementById("btn-md").addEventListener("click", () => {
+        populateSnapshotIfEmpty();
+        const d = readFormData();
+        const slug = (d.fields.authorName || d.fields.legalName || "author").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const dateStr = d.fields.completedDate || new Date().toISOString().slice(0, 10);
+        const blob = new Blob([buildMarkdownSummary()], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `author-identity-${slug}-${dateStr}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Downloaded! Attach this file when emailing Cait.");
+      });
+
+      document.getElementById("btn-copy").addEventListener("click", async () => {
+        populateSnapshotIfEmpty();
+        const text = buildMarkdownSummary();
+        let ok = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+        }
+        if (!ok) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand("copy");
+            ta.remove();
+          } catch (e) {}
+        }
+        showToast(ok ? "Full summary copied to clipboard!" : "Please use Download (.md) instead — clipboard blocked.");
+      });
+
+      document.getElementById("btn-email").addEventListener("click", () => {
+        populateSnapshotIfEmpty();
+        const d = readFormData();
+        const f = d.fields;
+        const name = f.authorName || f.legalName || "Author";
+        const subject = `Author Identity Discovery — ${name}`;
+        let body = [
+          `Hi Cait,`,
+          ``,
+          `I've completed The Story Business Author Identity Discovery Survey.`,
+          `Name: ${f.legalName || "—"} (${f.authorName || "—"})`,
+          `Email: ${f.clientEmail || "—"}`,
+          `Location: ${f.locationTz || "—"}`,
+          ``,
+          `--- ONE-PAGE SNAPSHOT ---`,
+          ...SNAPSHOT_BOXES.map(([k, lbl]) => `${lbl}: ${(f[k] || "—").trim()}`),
+          ``,
+          `(I have also attached my downloaded PDF / Markdown summary with all full answers.)`,
+        ].join("\n");
+        if (body.length > 1750) body = body.slice(0, 1720) + "\n...(full details attached)";
+        window.location.href = `mailto:${encodeURIComponent(recipientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast(`Opening email draft to ${recipientEmail} — remember to attach your PDF or .md file!`);
+      });
+
+      // Boot
+      syncCounters();
+      const initStep = stepParam !== null ? parseInt(stepParam, 10) : (restored && typeof restored.currentStep === "number" ? restored.currentStep : 0);
+      goToStep(isNaN(initStep) ? 0 : initStep, false);
+    })();
+  </script>
+</body>
+</html>
